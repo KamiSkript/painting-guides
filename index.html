@@ -107,7 +107,7 @@ main{padding:22px 30px 60px;max-width:1050px;width:100%}
     <div class="brand">Painting Guides<small>Bemalanleitungen nach Fraktion</small></div>
     <input class="search" id="q" placeholder="Suchen (Name, Fraktion, Farbe) …">
     <div id="facs"></div>
-    <div class="ver">painting_guides_v2</div>
+    <div class="ver">painting_guides_v3</div>
   </aside>
   <main>
     <div class="top">
@@ -221,7 +221,7 @@ const FACTIONS = [
 ];
 
 
-// Eingebettete Kopie als Notfall-Fallback (Stand painting_guides_v2)
+// Eingebettete Kopie als Notfall-Fallback (Stand painting_guides_v3)
 const SNAPSHOT = {"version":1,"customFactions":[{"name":"Marvel Crisis Protocol","sys":"other"},{"name":"Star Wars","sys":"other"}],"guides":[
 {"id":"1-3s1-BHIKfqzG_g6t_FV-bqx1VpCfugYvpVa_9a16Ow","name":"Leagues of Votann - Painting Guide","faction":"Leagues of Votann","sections":[{"name":"The amour","steps":["Two to three coats of Balthasar Gold","Wash with Reikland Fleshshade","Recess shade Agrax Earthshade","Highlight with a light silver"]},{"name":"Red cloth","steps":["Two coats of Khorne Red","Wash with Nuln Oil","Layer with Khorne Red","Highlight with Wazdakka Red"]},{"name":"Leather Parts","steps":["Two coats Mechanicus Standard Grey","Two wash with Nuln Oil"]},{"name":"Silver Parts","steps":["Leadbelcher","Wash two coats of Nuln Oil","Highlight with Shining Silver"]},{"name":"Red Lense","steps":["Mephiston Red","Wash with Nuln Oil","Evil Sunz","Fire Dragon Bright","Outer corner a White dot"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour","If ammunition wash Nuln Oil","If not wash with Reikland Fleshshade","Highlight with Auric Armour Gold"]},{"name":"Red Leather Parts","steps":["Doombull Brown","If bone wash Nuln Oil","Highlight with 50:00 Doombull Brown/Screamer Skull mix"]},{"name":"Plasma Effect","steps":["Two coats of Corax White","In the recess pure white","One layer of Contrast Frostheart","One extra layer of Contrast Frostheart on the edge"]},{"name":"Base Stones","steps":["Earth Texture","Steel Legion Drab","Wash with Agrax Earthshade","Dry brush with Steel Legion Drab","Dry brush with Screaming Skull","Stones if it fits Mephiston Red","Wash with Reikland Flesh Wash","Highlight with Mephiston Red","Highlight with Evil Sunz"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Leadbealcher","Khorne Red","Wazdakka Red","Mechanicus Standard Grey","Mephiston Red","Evil Sunz","Fire Dragon Bright","Nuln Oil","Agrax Earthshade","Corax White","Retributor Armour","Auric Armour Gold","Contrast Frostheart"]},{"brand":"Army Painter","paints":["Shining Silver"]},{"brand":"Vallejo","paints":["Black Game Colour","White Game Colour"]}]},
 {"id":"11ypcPYm87v8qUpEGi25-uQsq5s73S_uahci_bhv0yD4","name":"Chewie (Han and Chewie, In It for the Money) - Painting Guide","faction":"Star Wars","sections":[{"name":"Fur","steps":["Two coats of Oak Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Recess wash the deep fur with Agrax Earthshade (Warhammer Colours)","Layer with Oak Brown (Warpaints)","Highlight the fur strands with Fur Brown (Warpaints)","Highlight the tips with Paratrooper Tan (Warpaints)"]},{"name":"Face","steps":["Nose and mouth with Matt Black (Warpaints)","Eyes with Matt Black (Warpaints)","Small dot in the eyes with Matt White (Warpaints)"]},{"name":"Bandolier","steps":["Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Leather Brown (Warpaints)"]},{"name":"Ammo Boxes on the Bandolier","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Bag","steps":["Two coats of Command Khaki (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Urban Buff (Warpaints)"]},{"name":"Bowcaster","steps":["Two coats of Gun Metal (Warpaints)","Two washes of Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Binders (if present)","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Base (Death Star Floor)","steps":["Two coats of Ash Grey (Warpaints)","Recess wash the panel lines with Nuln Oil (Warhammer Colours)","Layer with Ash Grey (Warpaints)","Dry brush with Company Grey (Warpaints)","Black around the base with Matt Black (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Nuln Oil","Agrax Earthshade"]},{"brand":"Army Painter","paints":["Oak Brown","Fur Brown","Paratrooper Tan","Matt Black","Matt White","Leather Brown","Gun Metal","Shining Silver","Command Khaki","Urban Buff","Ash Grey","Company Grey"]}]},
@@ -570,7 +570,7 @@ function closeModal() { $("#modalRoot").innerHTML = ""; }
 function openSettings() {
   openModal(`<h3>GitHub-Verbindung</h3>
     <p class="hint" style="font-size:14px">Die Guides liegen in <a href="https://github.com/${GH.owner}/${GH.repo}" target="_blank" rel="noopener">${GH.owner}/${GH.repo}</a> in der Datei <code>${GH.path}</code>. Lesen geht ohne Anmeldung. Zum Speichern braucht dieses Gerät einmalig ein GitHub-Token (fein granular, nur für dieses Repo, Berechtigung „Contents: Read and write“).</p>
-    <div class="f"><label>GitHub-Token</label><input type="password" id="tokIn" value="${esc(token())}" placeholder="github_pat_…" autocomplete="off"></div>
+    <div class="f"><label>GitHub-Token</label><div style="display:flex;gap:6px"><input type="password" id="tokIn" value="${esc(token())}" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button class="btn" id="tokShow" type="button">Anzeigen</button><button class="btn" id="tokCopy" type="button">Kopieren</button></div></div>
     <div class="status" id="tokStatus"></div>
     <div class="toolbar"><button class="btn pri" id="tokSave">Speichern & testen</button><button class="btn" id="tokDel">Token entfernen</button><button class="btn" data-close>Schließen</button></div>
     <p class="hint">Das Token bleibt nur in diesem Browser gespeichert.</p>`);
@@ -588,6 +588,8 @@ function openSettings() {
       if (S.pending) trySyncPending();
     } catch (e) { st.textContent = e.message; st.className = "status err"; }
   };
+  $("#tokShow").onclick = () => { const i = $("#tokIn"); const show = i.type === "password"; i.type = show ? "text" : "password"; $("#tokShow").textContent = show ? "Verbergen" : "Anzeigen"; };
+  $("#tokCopy").onclick = () => { const v = $("#tokIn").value.trim(); if (v) copy(v, "Token"); };
   $("#tokDel").onclick = () => { ls.del(LS_TOKEN); $("#tokIn").value = ""; setSync("", "Nur lesen"); $("#tokStatus").textContent = "Token entfernt."; };
 }
 
