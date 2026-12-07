@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#14161a; --panel:#1c1f25; --panel2:#23272e; --line:#2f343c; --text:#e8e4da; --muted:#9a968c;
+  --gold:#c9a24a; --gold2:#e3c477; --red:#b5483a; --green:#5f9a63; --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold2)}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:Cinzel,serif;font-size:21px;color:var(--gold);letter-spacing:.04em;margin:2px 6px 14px}
+.brand small{display:block;font-family:Inter;font-size:12px;color:var(--muted);letter-spacing:0}
+.search{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);margin-bottom:12px}
+.sys{margin:14px 6px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.fac{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;padding:6px 8px;border-radius:7px;cursor:pointer;color:var(--text)}
+.fac:hover{background:var(--panel2)}
+.fac.on{background:var(--panel2);color:var(--gold2)}
+.fac .n{font-size:12px;color:var(--muted);background:var(--bg);border-radius:20px;padding:0 7px}
+main{padding:22px 30px 60px;max-width:1050px;width:100%}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-family:Cinzel,serif;font-size:26px;margin:0;flex:1;color:var(--text)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);color:#1a1508;border-color:var(--gold);font-weight:600}
+.btn.pri:hover{background:var(--gold2)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--text);border-color:var(--line)}
+.btn.danger:hover{border-color:var(--red);color:#e4806f}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:13px;color:var(--muted);margin:-6px 0 14px;min-height:20px}
+.status.err{color:#e4806f}
+.status.ok{color:#8fc493}
+.grp{margin:22px 0 8px;font-family:Cinzel,serif;color:var(--gold);font-size:17px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;cursor:pointer;text-align:left}
+.card:hover{border-color:var(--gold)}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.card .meta{font-size:12.5px;color:var(--muted)}
+.star{background:none;border:0;cursor:pointer;font-size:20px;line-height:1;color:var(--muted);padding:0 4px;vertical-align:middle}
+.star:hover{color:var(--gold2)}
+.star.on{color:var(--gold)}
+.card{position:relative}
+.card .star{position:absolute;top:9px;right:8px;font-size:18px}
+.card h3{padding-right:24px}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:1px 9px}
+.empty{color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:var(--radius);text-align:center}
+.detail h2{font-family:Cinzel,serif;font-size:25px;margin:6px 0 6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+.sec h4{margin:0 0 6px;color:var(--gold2);font-weight:600}
+.sec ol{margin:0;padding-left:24px}
+.sec li{margin:2px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cols ul{margin:0;padding-left:18px;color:var(--text)}
+.paint{color:var(--gold2)}
+/* editor */
+.ed input[type=text],.ed textarea,.ed select,.f input,.f textarea,.f select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.ed textarea{resize:vertical;min-height:36px}
+.row{display:flex;gap:6px;align-items:flex-start;margin:5px 0}
+.row .num{width:22px;text-align:right;color:var(--muted);padding-top:8px;font-size:13px}
+.row textarea{flex:1}
+.ctl{display:flex;gap:3px}
+.sechead{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.sechead input{font-weight:600;color:var(--gold2)!important}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:20}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:680px}
+.modal h3{font-family:Cinzel,serif;margin:0 0 14px;color:var(--gold)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.prog{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin:10px 0}
+.prog div{height:100%;background:var(--gold);width:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);padding:9px 16px;border-radius:8px;z-index:30}
+.menuBtn{display:none}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 25% 0 0;z-index:15;transform:translateX(-105%);transition:transform .2s;height:100%}
+  aside.open{transform:none}
+  main{padding:16px}
+  .menuBtn{display:inline-block}
+  .grid2{grid-template-columns:1fr}
+}
+
+.ver{font-size:11px;color:var(--muted);margin:18px 8px 0}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--gold)}.dot.err{background:var(--red)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side">
+    <div class="brand">Painting Guides<small>Bemalanleitungen nach Fraktion</small></div>
+    <input class="search" id="q" placeholder="Suchen (Name, Fraktion, Farbe) …">
+    <div id="facs"></div>
+    <div class="ver">painting_guides_v2</div>
+  </aside>
+  <main>
+    <div class="top">
+      <button class="btn menuBtn" id="menu">☰</button>
+      <h1 id="heading">★ Favoriten</h1>
+      <span class="sync" id="sync"><span class="dot"></span><span>Lade …</span></span>
+      <button class="btn" id="settingsBtn" title="GitHub-Verbindung">⚙</button>
+      <button class="btn pri" id="newBtn">+ Neuer Guide</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+// Warhammer-Fraktionen mit Untergruppierungen (Orden, Legionen, Hive Fleets, ...),
+// damit beim Anlegen eines Guides die Fraktion automatisch erkannt wird.
+const SYSTEMS = [
+  { id: "40k", name: "Warhammer 40,000" },
+  { id: "aos", name: "Age of Sigmar" },
+  { id: "tow", name: "The Old World" },
+  { id: "hh", name: "Horus Heresy" },
+  { id: "spec", name: "Necromunda & Specialist Games" },
+  { id: "other", name: "Sonstiges" },
+];
+const FACTIONS = [
+  // ---------- Warhammer 40,000 ----------
+  { name: "Space Marines", sys: "40k", keys: ["Adeptus Astartes", "Ultramarines", "Blood Angels", "Dark Angels", "Space Wolves", "Imperial Fists", "White Scars", "Raven Guard", "Salamanders", "Iron Hands", "Black Templars", "Crimson Fists", "Flesh Tearers", "Minotaurs", "Mantis Warriors", "Mantiswarriors", "Manta Guard", "Carcharodons", "Deathwatch", "Lamenters", "Howling Griffons", "Silver Templars", "Black Dragons", "Exorcists", "Blood Ravens", "Doom Eagles", "Novamarines", "Iron Snakes", "Hawk Lords", "Storm Wardens", "Aurora Chapter", "Celestial Lions", "Fire Hawks", "Death Spectres", "Marines Malevolent", "Sons of Medusa", "Red Scorpions", "Space Sharks", "Angels of Vengeance", "Angels Sanguine", "Knights of Blood", "Soul Drinkers", "Brazen Claws", "Emperor's Spears", "Executioners", "Fists Exemplar", "Raptors", "Revilers", "Primaris", "Firstborn", "Shiny Space Marines"] },
+  { name: "Grey Knights", sys: "40k", keys: ["Grey Knight"] },
+  { name: "Adepta Sororitas", sys: "40k", keys: ["Sisters of Battle", "Sisters Gold", "Sister Gold", "Sororitas", "Order of Our Martyred Lady", "Valorous Heart", "Bloody Rose", "Sacred Rose", "Argent Shroud", "Ebon Chalice", "Celestine"] },
+  { name: "Adeptus Custodes", sys: "40k", keys: ["Custodes", "Custodian", "Sisters of Silence"] },
+  { name: "Adeptus Mechanicus", sys: "40k", keys: ["Admech", "Ad Mech", "Skitarii", "Mechanicus", "Forge World Mars", "Lucius", "Agripinaa", "Metalica", "Stygies", "Ryza", "Graia"] },
+  { name: "Astra Militarum", sys: "40k", keys: ["Imperial Guard", "Cadian", "Catachan", "Death Korps", "Krieg", "Tallarn", "Valhallan", "Mordian", "Vostroyan", "Militarum Tempestus", "Tempestus", "Scions", "Steel Legion", "Kasrkin", "Ogryn"] },
+  { name: "Imperial Agents", sys: "40k", keys: ["Inquisition", "Inquisitor", "Adeptus Arbites", "Arbites", "Officio Assassinorum", "Assassin", "Rogue Trader", "Ordo Xenos", "Ordo Hereticus", "Ordo Malleus"] },
+  { name: "Imperial Knights", sys: "40k", keys: ["Questor Imperialis", "Knight Questoris", "House Terryn", "House Griffith", "House Hawkshroud", "House Cadmus", "House Mortan", "House Raven", "House Taranis", "House Krast", "House Vulker"] },
+  { name: "Chaos Space Marines", sys: "40k", keys: ["Heretic Astartes", "Black Legion", "Word Bearers", "Word Bearer", "Iron Warriors", "Iron Warrior", "Night Lords", "Alpha Legion", "Red Corsairs", "Crimson Slaughter", "Purge", "Brazen Beasts", "Chaos Marines"] },
+  { name: "Death Guard", sys: "40k", keys: ["Plague Marines", "Plague Marine", "Poxwalker", "Mortarion"] },
+  { name: "Thousand Sons", sys: "40k", keys: ["Rubric Marines", "Rubric", "Magnus", "Tzaangor"] },
+  { name: "World Eaters", sys: "40k", keys: ["Khorne Berzerkers", "Berzerker", "Angron"] },
+  { name: "Emperor's Children", sys: "40k", keys: ["Emperors Children", "Noise Marines", "Fulgrim"] },
+  { name: "Chaos Daemons", sys: "40k", keys: ["Daemons", "Bloodletters", "Plaguebearers", "Pink Horrors", "Daemonettes", "Bloodthirster", "Keeper of Secrets", "Lord of Change", "Great Unclean One"] },
+  { name: "Chaos Knights", sys: "40k", keys: ["Chaos Knight", "War Dog"] },
+  { name: "Aeldari", sys: "40k", keys: ["Eldar", "Craftworld", "Craftworlds", "Ulthwe", "Ulthwé", "Biel-Tan", "Iyanden", "Saim-Hann", "Alaitoc", "Harlequins", "Harlequin", "Ynnari", "Corsairs", "Wraithguard", "Aspect Warriors", "Howling Banshees", "Dire Avengers"] },
+  { name: "Drukhari", sys: "40k", keys: ["Dark Eldar", "Kabal", "Wych Cult", "Haemonculus", "Kabalite"] },
+  { name: "Necrons", sys: "40k", keys: ["Necron", "Szarekhan", "Sautekh", "Mephrit", "Novokh", "Nihilakh", "Nephrekh", "Canoptek"] },
+  { name: "Orks", sys: "40k", keys: ["Ork", "Orkz", "Goffs", "Evil Sunz", "Bad Moons", "Deathskulls", "Snakebites", "Blood Axes", "Freebooterz", "Beast Snagga", "Speed Freeks"] },
+  { name: "T'au Empire", sys: "40k", keys: ["Tau", "T'au", "Vior'la", "Farsight", "Sa'cea", "Bork'an", "Dal'yth", "Kroot", "Vespid", "Fire Warriors", "Crisis Suits"] },
+  { name: "Tyranids", sys: "40k", keys: ["Tyranid", "Hive Fleet", "Leviathan", "Kraken", "Behemoth", "Hydra", "Jormungandr", "Gorgon", "Kronos", "Genestealer", "Elesh Norn", "Shiny Tyranids"] },
+  { name: "Genestealer Cults", sys: "40k", keys: ["Genestealer Cult", "GSC", "Cult of the Four-Armed Emperor", "Pauper Princes", "Twisted Helix", "Bladed Cog", "Rusted Claw", "Hivecult", "Cult of the Golden Future", "Golden Future", "Neophyte", "Acolyte Hybrid"] },
+  { name: "Leagues of Votann", sys: "40k", keys: ["Votann", "Squats", "Greater Thurian", "Kronus Hegemony", "Ymyr", "Trans-Hyperian", "Hearthkyn"] },
+  // ---------- Age of Sigmar ----------
+  { name: "Stormcast Eternals", sys: "aos", keys: ["Stormcast", "Stormcasts", "Hallowed Knights", "Anvils of the Heldenhammer", "Celestial Vindicators", "Knights Excelsior", "Tempest Lords", "Astral Templars", "Hammers of Sigmar", "Vindicators", "Liberators"] },
+  { name: "Cities of Sigmar", sys: "aos", keys: ["Freeguild", "Cities"] },
+  { name: "Daughters of Khaine", sys: "aos", keys: ["Daughters", "Witch Aelves"] },
+  { name: "Fyreslayers", sys: "aos", keys: ["Fyreslayer"] },
+  { name: "Idoneth Deepkin", sys: "aos", keys: ["Idoneth", "Deepkin"] },
+  { name: "Kharadron Overlords", sys: "aos", keys: ["Kharadron"] },
+  { name: "Lumineth Realm-lords", sys: "aos", keys: ["Lumineth"] },
+  { name: "Seraphon", sys: "aos", keys: ["Saurus", "Skink"] },
+  { name: "Sylvaneth", sys: "aos", keys: ["Dryads", "Kurnoth"] },
+  { name: "Slaves to Darkness", sys: "aos", keys: ["Chaos Warriors", "Varanguard", "Darkoath"] },
+  { name: "Blades of Khorne", sys: "aos", keys: ["Bloodbound", "Khorne Bloodbound"] },
+  { name: "Disciples of Tzeentch", sys: "aos", keys: ["Tzeentch Arcanites"] },
+  { name: "Hedonites of Slaanesh", sys: "aos", keys: ["Hedonites", "Slaanesh"] },
+  { name: "Maggotkin of Nurgle", sys: "aos", keys: ["Maggotkin", "Rotbringers"] },
+  { name: "Skaven", sys: "aos", keys: ["Clanrats", "Stormvermin", "Skaventide"] },
+  { name: "Helsmiths of Hashut", sys: "aos", keys: ["Helsmiths", "Hashut"] },
+  { name: "Flesh-eater Courts", sys: "aos", keys: ["Flesh-Eater-Courts", "Flesh Eater Courts", "Flesh-Eater Courts", "Ghouls", "Crypt Ghouls"] },
+  { name: "Nighthaunt", sys: "aos", keys: ["Chainrasps", "Ghosts"] },
+  { name: "Ossiarch Bonereapers", sys: "aos", keys: ["Ossiarch", "Bonereapers"] },
+  { name: "Soulblight Gravelords", sys: "aos", keys: ["Soulblight", "Deathrattle", "Gravelords"] },
+  { name: "Gloomspite Gitz", sys: "aos", keys: ["Gloomspite", "Grots", "Moonclan"] },
+  { name: "Orruk Warclans", sys: "aos", keys: ["Ironjawz", "Kruleboyz", "Bonesplitterz", "Orruk"] },
+  { name: "Ogor Mawtribes", sys: "aos", keys: ["Ogor", "Gutbusters", "Beastclaw"] },
+  { name: "Sons of Behemat", sys: "aos", keys: ["Mega-Gargant", "Gargant"] },
+  // ---------- The Old World ----------
+  { name: "Empire of Man", sys: "tow", keys: ["Empire", "State Troops"] },
+  { name: "Dwarfen Mountain Holds", sys: "tow", keys: ["Dwarfs", "Dwarfen"] },
+  { name: "Kingdom of Bretonnia", sys: "tow", keys: ["Bretonnia", "Bretonnian"] },
+  { name: "Wood Elf Realms", sys: "tow", keys: ["Wood Elves", "Wood Elf"] },
+  { name: "High Elf Realms", sys: "tow", keys: ["High Elves", "High Elf"] },
+  { name: "Tomb Kings of Khemri", sys: "tow", keys: ["Tomb Kings", "Khemri"] },
+  { name: "Warriors of Chaos", sys: "tow", keys: [] },
+  { name: "Beastmen Brayherds", sys: "tow", keys: ["Beastmen"] },
+  { name: "Orc & Goblin Tribes", sys: "tow", keys: ["Orcs and Goblins", "Orc & Goblin", "Night Goblins"] },
+  { name: "Ogre Kingdoms", sys: "tow", keys: ["Ogres"] },
+  { name: "Lizardmen", sys: "tow", keys: [] },
+  { name: "Vampire Counts", sys: "tow", keys: [] },
+  { name: "Dark Elves", sys: "tow", keys: [] },
+  { name: "Chaos Dwarfs", sys: "tow", keys: [] },
+  { name: "Daemons of Chaos", sys: "tow", keys: [] },
+  // ---------- Horus Heresy ----------
+  { name: "Legiones Astartes", sys: "hh", keys: ["Horus Heresy", "Sons of Horus", "Luna Wolves", "Death Guard Legion", "Emperor's Children Legion"] },
+  { name: "Solar Auxilia", sys: "hh", keys: [] },
+  { name: "Mechanicum", sys: "hh", keys: ["Taghmata"] },
+  { name: "Legio Custodes", sys: "hh", keys: [] },
+  // ---------- Specialist Games ----------
+  { name: "Necromunda", sys: "spec", keys: ["Escher", "Goliath", "Orlock", "Van Saar", "Cawdor", "Delaque", "Ash Wastes", "Palanite Enforcers", "Enforcers", "Spyrers", "Ironhead Squat"] },
+  { name: "Blood Bowl", sys: "spec", keys: [] },
+  { name: "Kill Team", sys: "spec", keys: [] },
+  { name: "Warcry", sys: "spec", keys: [] },
+  { name: "Legions Imperialis", sys: "spec", keys: ["Adeptus Titanicus", "Titanicus"] },
+  { name: "Warhammer Underworlds", sys: "spec", keys: ["Underworlds"] },
+  // ---------- Sonstiges ----------
+  { name: "Marvel Crisis Protocol", sys: "other", keys: ["Crisis Protocol", "MCP", "Marvel", "Captain America", "Iron Man", "Spider-Man", "Spiderman", "Hulk", "Thor", "Black Widow", "Hawkeye", "Black Panther", "Doctor Strange", "Scarlet Witch", "Captain Marvel", "Wolverine", "Deadpool", "Cyclops", "Magneto", "Thanos", "Loki", "Red Skull", "Venom", "Green Goblin", "Doctor Doom", "Ultron", "Baron Zemo", "Winter Soldier", "Falcon", "Ant-Man", "Daredevil", "Punisher", "Gamora", "Groot", "Rocket Raccoon", "Star-Lord", "Moon Knight", "Ghost Rider"] },
+  { name: "Star Wars", sys: "other", keys: ["Shatterpoint", "Star Wars Legion", "Leia", "Luke Skywalker", "Han Solo", "Chewbacca", "Chewie", "Darth Vader", "Vader", "Obi-Wan", "Kenobi", "Yoda", "Anakin", "Ahsoka", "Mandalorian", "Boba Fett", "Stormtrooper", "Clone Trooper", "Jedi", "Sith", "Palpatine", "Kylo Ren", "Lando", "Grogu"] },
+  { name: "Masters of the Universe", sys: "other", keys: ["MotU", "He-Man"] },
+  { name: "Power Rangers", sys: "other", keys: ["Power Ranger"] },
+  { name: "Terrain", sys: "other", keys: ["Gelände", "Scenery"] },
+];
+
+
+// Eingebettete Kopie als Notfall-Fallback (Stand painting_guides_v2)
+const SNAPSHOT = {"version":1,"customFactions":[{"name":"Marvel Crisis Protocol","sys":"other"},{"name":"Star Wars","sys":"other"}],"guides":[
+{"id":"1-3s1-BHIKfqzG_g6t_FV-bqx1VpCfugYvpVa_9a16Ow","name":"Leagues of Votann - Painting Guide","faction":"Leagues of Votann","sections":[{"name":"The amour","steps":["Two to three coats of Balthasar Gold","Wash with Reikland Fleshshade","Recess shade Agrax Earthshade","Highlight with a light silver"]},{"name":"Red cloth","steps":["Two coats of Khorne Red","Wash with Nuln Oil","Layer with Khorne Red","Highlight with Wazdakka Red"]},{"name":"Leather Parts","steps":["Two coats Mechanicus Standard Grey","Two wash with Nuln Oil"]},{"name":"Silver Parts","steps":["Leadbelcher","Wash two coats of Nuln Oil","Highlight with Shining Silver"]},{"name":"Red Lense","steps":["Mephiston Red","Wash with Nuln Oil","Evil Sunz","Fire Dragon Bright","Outer corner a White dot"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour","If ammunition wash Nuln Oil","If not wash with Reikland Fleshshade","Highlight with Auric Armour Gold"]},{"name":"Red Leather Parts","steps":["Doombull Brown","If bone wash Nuln Oil","Highlight with 50:00 Doombull Brown/Screamer Skull mix"]},{"name":"Plasma Effect","steps":["Two coats of Corax White","In the recess pure white","One layer of Contrast Frostheart","One extra layer of Contrast Frostheart on the edge"]},{"name":"Base Stones","steps":["Earth Texture","Steel Legion Drab","Wash with Agrax Earthshade","Dry brush with Steel Legion Drab","Dry brush with Screaming Skull","Stones if it fits Mephiston Red","Wash with Reikland Flesh Wash","Highlight with Mephiston Red","Highlight with Evil Sunz"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Leadbealcher","Khorne Red","Wazdakka Red","Mechanicus Standard Grey","Mephiston Red","Evil Sunz","Fire Dragon Bright","Nuln Oil","Agrax Earthshade","Corax White","Retributor Armour","Auric Armour Gold","Contrast Frostheart"]},{"brand":"Army Painter","paints":["Shining Silver"]},{"brand":"Vallejo","paints":["Black Game Colour","White Game Colour"]}]},
+{"id":"11ypcPYm87v8qUpEGi25-uQsq5s73S_uahci_bhv0yD4","name":"Chewie (Han and Chewie, In It for the Money) - Painting Guide","faction":"Star Wars","sections":[{"name":"Fur","steps":["Two coats of Oak Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Recess wash the deep fur with Agrax Earthshade (Warhammer Colours)","Layer with Oak Brown (Warpaints)","Highlight the fur strands with Fur Brown (Warpaints)","Highlight the tips with Paratrooper Tan (Warpaints)"]},{"name":"Face","steps":["Nose and mouth with Matt Black (Warpaints)","Eyes with Matt Black (Warpaints)","Small dot in the eyes with Matt White (Warpaints)"]},{"name":"Bandolier","steps":["Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Leather Brown (Warpaints)"]},{"name":"Ammo Boxes on the Bandolier","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Bag","steps":["Two coats of Command Khaki (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Urban Buff (Warpaints)"]},{"name":"Bowcaster","steps":["Two coats of Gun Metal (Warpaints)","Two washes of Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Binders (if present)","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Base (Death Star Floor)","steps":["Two coats of Ash Grey (Warpaints)","Recess wash the panel lines with Nuln Oil (Warhammer Colours)","Layer with Ash Grey (Warpaints)","Dry brush with Company Grey (Warpaints)","Black around the base with Matt Black (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Nuln Oil","Agrax Earthshade"]},{"brand":"Army Painter","paints":["Oak Brown","Fur Brown","Paratrooper Tan","Matt Black","Matt White","Leather Brown","Gun Metal","Shining Silver","Command Khaki","Urban Buff","Ash Grey","Company Grey"]}]},
+{"id":"12YEtmKx23VmT39WrZjBw0ns0OAGW2QncOneQooYNni8","name":"Space Wolves - Painting Guide","faction":"Space Marines","sections":[{"name":"The model","steps":["Prime with black","Two coats of Wolf Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Wolf Grey (Warpaints)","Highlight with Frost Blue (Warpaints)"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour (Citadel)","Wash with Reikland Fleashshade (Citadel)","Highlight with Auric Armour Gold (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Parts","steps":["Two coats of Pure Red (Warpaints)","Highlight with Raging Rose ((Warpaints)"]},{"name":"Joints","steps":["Two coats of Matt Black (Warpaints)"]},{"name":"Leather Parts","steps":["Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Highlight with Leather Brown (Warpaints)","Highlight with Paratrooper Tan (Warpaints)","Dot highlight with Skeleton Bone (Warpaints)"]},{"name":"Silver Parts","steps":["Gun Metal (Warpaints)","Wash two coats of Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Lense","steps":["Pure Red (Warpaints)","Wash with Nuln Oil (Citadel)","Pure Red (Warpaints)","Inner corner Raging Rose (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Green Lense","steps":["Eternal Hunt (Warpaints)","Wash with Nuln Oil (Citadel)","Emerald Forest (Warpaints)","Leafy Green (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour (Citadel)","Wash with Reikland Fleshshade (Citadel)","Highlight with Auric Armour Gold (Citadel)"]},{"name":"Ammunition","steps":["Highlight the washed Gun Metal (Warpaints) with Shining Silver (Warpaints)","Iyanden Yellow Contrast (Citadel)"]},{"name":"Bone Colour Parts","steps":["Two coats of Skeleton Bone (Warpaints)","If bone wash Nuln Oil (Citadel)","If parchment wash Agrax Earthshade (Citadel)","Highlight with Skeleton Bone (Warpaints)"]},{"name":"Wax Parts","steps":["Two coats of Wyvern Fury (Warpaints)","Wash Nuln Oil (Citadel)","Highlight with Raging Rose (Warpaints)"]},{"name":"Yellow Parts","steps":["Two coats of Glowing Inferno (Warpaints)","Highlight with Inner Light (Warpaints)"]},{"name":"Base and Stones","steps":["Earth Texture","Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Dry brush with Leather Brown (Warpaints)","Dry brush with Paratrooper Tan (Warpaints)","Dry brush with Skeleton Bone (Warpaints)"]},{"name":"Stones","steps":["Two coats of Diabolic Plum (Warpaints)","Wash of Druchii Violet (Citadel)","Dry brush with Spellbound Fuchsia (Warpaints)","Dry brush with Diviner Light (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Runelord Brass","Khorne Red","Wazdakka Red","Mephiston Red","Evil Sunz","Nuln Oil","Agrax Earthshade","Skink Blue Dry","Corax White","Imperial Yellow Contrast","Druchii Violet","Retributor Armour","Auric Armour Gold"]},{"brand":"Army Painter","paints":["Shining Silver","Deep Grey","Matt Black","Gun Metal","Pure Red","Burning Ore","Skeleton Bone","Diabolic Plum","Spellbound Fuchsia","Diviner Light"]},{"brand":"Scale75","paints":["Sky Blue"]},{"brand":"AK","paints":["Ultramarine"]}]},
+{"id":"12mApFJM0DmanrDK9HpwJmh2rgsAoBC5Dk8TokBwBA7E","name":"World Eaters - Painting Guide","faction":"World Eaters","sections":[{"name":"The model","steps":["Prime with black","Three coats of Mephiston Red"]},{"name":"Rims Runelord Brass Parts","steps":["Two coats of Runelord Brass","Wash with Reikland Fleshshade","Highlight with Shining Silver"]},{"name":"Red Parts","steps":["Recess shade Nuln Oil","Highlight with Evil Sunz"]},{"name":"Joints","steps":["Black (Vallejo Game Color)","Highlight with Mechanicus Standard Grey","Wash two times with Nuln Oil"]},{"name":"Leather Parts","steps":["Black (Vallejo Game Color)","Highlight with Mechanicus Standard Grey"]},{"name":"Silver Parts","steps":["Leadbelcher","Wash two coats of Nuln Oil","Highlight with Shining Silver"]},{"name":"Green Lense","steps":["Kabalite Green","Wash with Nuln Oil","Warpstone Glow","Moot Green"]},{"name":"Bone Colour Parts","steps":["Screamer Skull","If bone wash Nuln Oil"]},{"name":"Base and Stones","steps":["Earth Texture","Two coats of Steel Legion Base","Wash with Reikland Flesh","Dry brush with Dry Skull"]},{"name":"Stones","steps":["Two coats of Doombull Brown","Wash with Nuln Oil","Dry brush with Dry Skull"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Leadbealcher","Runelord Brass","Khorne Red","Wazdakka Red","Mechanicus Standard Grey","Mephiston Red","Evil Sunz","Fire Dragon Bright","Nuln Oil","Agrax Earthshade","Skink Blue Dry","Kabalite Green","Warpstone Glow","Moot Green","Corax White","Imperial Yellow Contrast"]},{"brand":"Army Painter","paints":["Shining Silver"]},{"brand":"Scale75","paints":["Sky Blue"]},{"brand":"AK","paints":["Ultramarine"]},{"brand":"Vallejo","paints":["Black Game Color"]}]},
+{"id":"13VuxrYy0wIBbnDbuoknHP98CZ6omPdqoM3xySdbWLk8","name":"Orkz - Painting Guide","faction":"Orks","sections":[{"name":"Skin Part","steps":["Two coats of Deathworld Forest","A wash of Athonian Camoshade"]},{"name":"Turquoise Reptil Scale Part","steps":["Three coats of Hydra Turquoise (The Army Painter)","A wash of the new Drakenhof Nightshade","Edge highlight 1:1 mix Hydra Turquoise (The Army Painter) and White"]},{"name":"Red Reptil Scale Part","steps":["A"]}],"colours":[]},
+{"id":"13xnX3yZ7eydRO5CCAiiWGil0KMm1bm66IdtgM4g6K2s","name":"Captain America - Painting Guide","faction":"Marvel Crisis Protocol","sections":[{"name":"Blue Parts","steps":["Two coats of Royal Blue (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Layer with Royal Blue (Warpaints)","Highlight with Crystal Blue (Warpaints)"]},{"name":"Red Parts","steps":["Two coats of Dragon Red (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Layer with Dragon Red (Warpaints)","Highlight with Pure Red (Warpaints)"]},{"name":"White Parts","steps":["Two coats of Brigade Grey (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Layer with Brigade Grey (Warpaints)","Highlight with Matt White (Warpaints)"]},{"name":"Leather Parts","steps":["Two coats of Dryad Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Fur Brown (Warpaints)"]},{"name":"Skin","steps":["Two coats of Agate Skin (Warpaints)","Wash with Reikland Fleshshade (Warhammer Colours)","Layer with Agate Skin (Warpaints)","Highlight with Barbarian Flesh (Warpaints)"]},{"name":"Base (Pavement)","steps":["Two coats of Uniform Grey (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Recess wash with Nuln Oil (Warhammer Colours)","Dry brush with Uniform Grey (Warpaints)","Dry brush with Ash Grey (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Nuln Oil","Agrax Earthshade","Reikland Fleshshade"]},{"brand":"Army Painter","paints":["Royal Blue","Crystal Blue","Dragon Red","Pure Red","Brigade Grey","Matt White","Dryad Brown","Fur Brown","Agate Skin","Barbarian Flesh","Uniform Grey","Ash Grey"]}]},
+{"id":"17MbReoqOXFS6irKJUEl_Fvli9SnynX5nVQFTQZq839Q","name":"Minotaurs - Painting Guide","faction":"Space Marines","sections":[{"name":"The model","steps":["Prime with black","Two coats of Balthasar Gold (Citadel)","Wash with Reikland Fleshshade (Citadel)","Recess shade Agrax Earthshade (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Aquila Breasts","steps":["Wash with Nuln Oil (Citadel)","Highlight with Runelord Brass (Citadel)"]},{"name":"Red Parts","steps":["Two coats of Khorne Red (Citadel)","Wash with Nuln Oil (Citadel)","Highlight with Wazdakka Red (Citadel)"]},{"name":"Joints","steps":["Deep Grey (Warpaints)","Two washes of Nuln Oil (Citadel)"]},{"name":"Leather Parts","steps":["Matt Black (Warpaints)","Highlight with 50:50 mix of Stegadon Scale Green (Citadel) and Screaming Skull (Citadel)"]},{"name":"Silver Parts","steps":["Gun Metal (Warpaints)","Wash two coats of Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Lense","steps":["Pure Red (Warpaints)","Wash with Nuln Oil (Citadel)","Pure Red (Warpaints)","Inner corner Burning Ore (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Green Lense","steps":["Eternal Hunt (Warpaints)","Wash with Nuln Oil (Citadel)","Emerald Forest (Warpaints)","Leafy Green (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour (Citadel)","Wash with Reikland Fleshshade (Citadel)","Highlight with Auric Armour Gold (Citadel)"]},{"name":"Ammunition","steps":["Highlight the washed Gun Metal (Warpaints) with Shining Silver (Warpaints)","Iyanden Yellow Contrast (Citadel)"]},{"name":"Bone Colour Parts","steps":["Skeleton Bone (Warpaints)","If bone wash Nuln Oil (Citadel)","If parchment wash Agrax Earthshade (Citadel)","Highlight with Skeleton Bone (Warpaints)"]},{"name":"Yellow Parts","steps":["Corax White (Citadel)","Imperial Yellow Contrast (Citadel)"]},{"name":"Base and Stones","steps":["Earth Texture","Two coats of Ultramarine (AK)","Two coats of a wash with Drakenhof Nightshade (Citadel)","Dry brush with Ultramarine (AK)","Dry brush with Sky Blue (Scale)","Dry brush with Dry Skink Blue (Citadel)"]},{"name":"Stones","steps":["Two coats of Diabolic Plum (Warpaints)","Wash of Druchii Violet (Citadel)","Dry brush with Spellbound Fuchsia (Warpaints)","Dry brush with Diviner Light (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Runelord Brass","Khorne Red","Wazdakka Red","Mephiston Red","Evil Sunz","Nuln Oil","Agrax Earthshade","Skink Blue Dry","Corax White","Imperial Yellow Contrast","Druchii Violet","Retributor Armour","Auric Armour Gold"]},{"brand":"Army Painter","paints":["Shining Silver","Deep Grey","Matt Black","Gun Metal","Pure Red","Burning Ore","Skeleton Bone","Diabolic Plum","Spellbound Fuchsia","Diviner Light"]},{"brand":"Scale75","paints":["Sky Blue"]},{"brand":"AK","paints":["Ultramarine"]}]},
+{"id":"18iv3sQlpjcMelnOJu3oHjtCwhkr3x1qHzHbUaFDt63A","name":"Minotaurs (Warpaints) - Painting Guide","faction":"Space Marines","favorite":true,"sections":[{"name":"The model","steps":["Prime with black","Three coats with True Copper (Warpaints)","Wash with Reikland Fleshshade (Citadel)","Recess shade Agrax Earthshade (Citadel)","Layer with True Copper (Warpaints)","Highlight with Shining Silver (Warpaints)"]},{"name":"Aquila Breasts","steps":["Wash with Nuln Oil (Citadel)","Highlight with True Copper (Warpaints)","Highlight with Runelord Brass (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Parts","steps":["Two coats of Mephiston Red (Citadel)","Wash with Nuln Oil (Citadel)","Highlight with Mephiston Red (Citadel)","Highlight with Burning Ore (Warpaints)","Dot with Matt Black (Warpaints)","Dot in the Matt Black with White (Warpaints)"]},{"name":"Joints","steps":["Two coats with Stegadon Scale Green (Citadel)","Two washes of Nuln Oil (Citadel)"]},{"name":"Leather Parts","steps":["Two coats with Stegadon Scale Green (Citadel)","Wash with Nuln Oil (Citadel)","Highlight with 50:50 mix of Stegadon Scale Green (Citadel) and Screaming Skull (Citadel)"]},{"name":"Wax","steps":["Two coats of Mephiston Red (Citadel)","Wash with Nuln Oil (Citadel)","Highlight with Mephiston Red (Citadel)","Highlight with Blood Chalice (Warpaints)"]},{"name":"Silver Parts","steps":["Gun Metal (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Lense","steps":["Two coats of Dragon Red (Warpaints)","Wash with Nuln Oil (Citadel)","Pure Red (Warpaints)","Inner corner Burning Ore (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Green Lense","steps":["Eternal Hunt (Warpaints)","Wash with Nuln Oil (Citadel)","Emerald Forest (Warpaints)","Leafy Green (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour (Citadel)","Wash with Reikland Fleshshade (Citadel)","Highlight with Auric Armour Gold (Citadel)"]},{"name":"Ammunition","steps":["Highlight the washed Gun Metal (Warpaints) with Shining Silver (Warpaints)","Iyanden Yellow Contrast (Citadel)"]},{"name":"Bone Colour Parts","steps":["Skeleton Bone (Warpaints)","If bone wash Nuln Oil (Citadel)","If parchment wash Agrax Earthshade (Citadel)","Highlight with Skeleton Bone (Warpaints)"]},{"name":"Yellow Parts","steps":["Corax White (Citadel)","Imperial Yellow Contrast (Citadel)"]},{"name":"Base","steps":["Earth Texture","Two coats of Ultramarine (AK)","Two coats of a wash with Drakenhof Nightshade (Citadel)","Dry brush with Ultramarine (AK)","Dry brush with Sky Blue (Scale)","Dry brush with Dry Skink Blue (Citadel)"]},{"name":"Stones","steps":["Two coats of Diabolic Plum (Warpaints)","Wash of Druchii Violet (Citadel)","Dry brush with Spellbound Fuchsia (Warpaints)","Dry brush with Diviner Light (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["B"]},{"brand":"Army Painter","paints":["True Copper"]},{"brand":"Scale75","paints":["Sky Blue"]},{"brand":"AK","paints":["Ultramarine"]}]},
+{"id":"19yBbHXnCKtz7qxpCU5uGSaUJfm6241nAAczDLt5hG80","name":"Power Rangers Painting Guide","faction":"Power Rangers","sections":[{"name":"Rangers","steps":[]},{"name":"Pink Ranger","steps":["The pink is Warlock Purple (TheArmypainter) three to four coats","Wash the pink with Nuln Oil","Layer the pink with Warlock Purple","The white is Corax White two coats","recess with Apothecary White"]},{"name":"Monster","steps":["Putty Patroller","Over the mode Mechanicus Standard Grey","Wash with Nuln Oil","Dry brush with Dawnstone Dry","Wash the hands and feet with Nuln Oil","belt with Corax White","Wash that belt with Apothecary White","Highlight wi Corax White","Eyes Mephiston Red two coats"]},{"name":"Bones","steps":["Ushabti Bone on the bones three coats","wash with the new Seraphim Sepia","Dry brush with Tyrant Skull Dry","Inside of the cap is Screaming Pink two coats","outside of the cap is Mephiston Red three coats"]}],"colours":[]},
+{"id":"1Artpj_boT7356NXLNMJpdC5YRxuvK7lzAs7UPmttlI8","name":"Votann - Painting Guide","faction":"Leagues of Votann","sections":[{"name":"The model","steps":["Prime with black primer","Elemental Bolt over clothes and some armor.","Wash Kroxigor Scales Contrast","Layer Elemental Bolt over it."]}],"colours":[]},
+{"id":"1C4C8h-KGsUUo8SnIc-rO-iR84Puz-j2Kvn8ExdQ6yz8","name":"Luke Skywalker, Daring Hero - Painting Guide","faction":"Star Wars","sections":[{"name":"Stormtrooper Armour","steps":["Two coats of Brigade Grey (Warpaints)","Wash with Apothecary White (Warhammer Colours)","Layer with Brigade Grey (Warpaints)","Highlight with Matt White (Warpaints)"]},{"name":"Black Bodyglove and Joints","steps":["Two coats of Matt Black (Warpaints)","Highlight with Deep Grey (Warpaints)","Fine highlight with Uniform Grey (Warpaints)"]},{"name":"Helmet (in his hand)","steps":["Paint like the Stormtrooper Armour","Eye lenses and details with Matt Black (Warpaints)","Edge highlight the black details with Deep Grey (Warpaints)"]},{"name":"Hair (dirty blond)","steps":["Two coats of Fur Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Layer with Fur Brown (Warpaints)","Highlight with Paratrooper Tan (Warpaints)"]},{"name":"Skin","steps":["Two coats of Barbarian Flesh (Warpaints)","Wash with Reikland Fleshshade (Warhammer Colours)","Layer with Barbarian Flesh (Warpaints)","Highlight with Pearl Skin (Warpaints)"]},{"name":"Blaster","steps":["Two coats of Matt Black (Warpaints)","Edge highlight with Deep Grey (Warpaints)","Fine edge highlight with Uniform Grey (Warpaints)"]},{"name":"Base (Death Star Floor)","steps":["Two coats of Ash Grey (Warpaints)","Recess wash the panel lines with Nuln Oil (Warhammer Colours)","Layer with Ash Grey (Warpaints)","Dry brush with Company Grey (Warpaints)","Black around the base with Matt Black (Warpaints)"]},{"name":"Floor Vents and Grilles","steps":["Two coats of Matt Black (Warpaints)","Dry brush with Deep Grey (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Apothecary White","Nuln Oil","Agrax Earthshade","Reikland Fleshshade"]},{"brand":"Army Painter","paints":["Brigade Grey","Matt White","Matt Black","Deep Grey","Uniform Grey","Fur Brown","Paratrooper Tan","Barbarian Flesh","Pearl Skin","Ash Grey","Company Grey"]}]},
+{"id":"1D7xsLveTCEaoRZ4c9DSZQb5hCUToqUmXuDyU8cqMCqg","name":"Eldar Vegeta - Painting Guide","faction":"Aeldari","sections":[{"name":"The model","steps":["Prime with white or grey","Two coats of Corax White"]},{"name":"Blue Parts","steps":["Two coats of Witching Hour Blue (Two Thin Coats)","Wash with Drakenhof Nightshade","Layer with Witching Hour Blue (Two Thin Coats)","Highlight with Leviathan Blue (Two Thin Coats)"]},{"name":"Yellow Parts","steps":["Two to three coats of Skulker Yellow (Two Thin Coats)","Wash with Seraphim Sepia","Layer with Skulker Yellow (Two Thin Coats)","Highlight with Yellow Flame (Two Thin Coats)"]},{"name":"Yellow Hair","steps":["Three brush drops of Contrast Medium One brush drop of Apothecary White","Highlight with pure white","One coat of Bad Moon Yellow","Wash with Seraphim Sepia"]},{"name":"White Parts","steps":["Corax White","Wash with Apothecary White","Layer with Corax White","Highlight with pure White Game Color (Vallejo)"]},{"name":"Black Parts","steps":["Black Game Color","First Highlight with Scale Green","Second Highlight with 1:1 mix Scale Green/Screaming Skull"]},{"name":"Brass Parts","steps":["Two coats of Baltasar Gold","Wash with Reikland Flesh Shade","Highlight with Canoptek Alloy"]},{"name":"Gold Parts","steps":["Two coats of Glistening Gold (Two Thin Coats)","Wash with Aggaros Dunes Contrast","Highlight with Canoptek Alloy"]},{"name":"Silver Parts","steps":["Two coats of Shining Silver","Wash with Nuln Oil","Highlight with Shining Silver"]},{"name":"Face","steps":["Corax White","Guilliman Flesh"]},{"name":"Soul Gem","steps":["Two coats of Fanatic Orange (Two Thin Coats)","Wash with Nuln Oil","Highlight layer Fanatic Orange (Two Thin Coats)","Highlight with Orange Flare (Two Thin Coats)","Outer corner Black Game Color (Vallejo)","Outer corner a White Game Color (Vallejo) dot"]},{"name":"Base","steps":["Two coats of Thousand Sons","Wash with thin down Drakenhof Nightshade","Dry Brush with Thousand Sons","Dry Brush with Skin Blue Dry"]},{"name":"Base Stone","steps":["Two coats of Ushabti Bone","A wash of Seraphim Sepia","Dry brush with Tyrant Skull"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Corax White","Drakenhof Nightshade","Seraphim Sepia","Apothecary White","Bad Moon Yellow","Scale Green","Baltasar Gold","Reikland Flesh Shade","Canoptek Alloy","Aggaros Dunes Contrast","Nuln Oil","Guilliman Flesh","Thousand Sons","Skin Blue Dry","Ushabti Bone","Tyrant Skull"]},{"brand":"Vallejo","paints":["Black Game Color","White Game Color"]},{"brand":"Two Thin Coats","paints":["Witching Hour Blue","Leviathan Blue","Skulker Yellow","Yellow Flame","Fanatic Orange","Orange Flare","Glistening Gold"]}]},
+{"id":"1Dqyr_JQwDz4yhC-KMwjuEvPVJbjXuwQUUb0y6K_FtUo","name":"MotU - Terrain - Painting Guide","faction":"Masters of the Universe","sections":[{"name":"The model","steps":["The model / except the Grey Parts","Two coats of Dust Bowl (Two Thin Coats)","Wash with Seraphime Sepia Shade","Dry brush with Dust Bowl (Two Thin Coats)","Dry brush with Dragon Fang (Two Thin Coats)","Dry brush with Skeleton Legion (Two Thin Coats)"]},{"name":"Brown Parts","steps":["Dry brush with Screaming Skull","Recess shade with Agrax Earthshade"]},{"name":"Grey Parts","steps":["Dry brush with Mechanicus Standard Grey","Recess shade with Nuln Oil","Dry brush with Russ Grey","Administratum Grey"]},{"name":"Red Parts","steps":["Baal Red Contrast","Recess shade with Nuln Oil","Highlight with Raging Rose (Warpaints)"]},{"name":"Blue Parts","steps":["Talassar Blue Contrast","Recess shade with Nuln Oil","Highlight with Crystal Blue (Warpaints)"]},{"name":"Yellow Parts","steps":["Iyanden Yellow Contrast","Recess shade with Nuln Oil","Highlight with Inner Light (Warpaints)"]},{"name":"Green Parts","steps":["Warp Lightning Contrast","Recess shade with Nuln Oil","Highlight with Eternal Hunt (Warpaints)"]},{"name":"Wood Parts","steps":["Guilliman Flesh Contrast","Highlight with Leather Brown"]}],"colours":[]},
+{"id":"1Dw5lJ7f-QChL0kB_CYRkGqPqF0Q4v5LjtPjU1dOxUxw","name":"Painting Guide - Adeptus Custodes","faction":"Adeptus Custodes","sections":[{"name":"Leather","steps":["Boar Hide Two Thin Coats"]}],"colours":[]},
+{"id":"1GUtWH1JEHSuV6JAvA9xT3aHSBHXXx8Wwrjcjx0F0t3k","name":"Manta Guard - Painting Guide","faction":"Space Marines","sections":[{"name":"The model","steps":["Prime Black","Two to three coats of Elemental Bolt over the armour","Leadbelcher over all metal parts, bolter, joints","Wash with Basilicanum Grey","Highlight the metal parts with Shining Silver","Two to three coats of Corax White over all white parts","Recess wash of Basilicanum Grey","Highlight the Elemental Bolt with a 1:1 mix of Elemental Bolt and Pure White","Highlight the Corax White with pure white","Paint the lenses with Mephiston Red","Layer the Mephiston Red with Evil Sunz Scarlet","Clean up"]}],"colours":[]},
+{"id":"1GkDRy-rLoKj4-1gt5vMbQHBIzxWpYJDchdM2wpFIYFU","name":"Mantiswarriors Painting Guide","faction":"Space Marines","sections":[{"name":"How to","steps":["Two to three layer of Warboss Green","Shade the recess of the Warboss Green with Athonian Camoshade.","Highlight the Warboss Green with Skarsnik Green.","Paint the backpack, the shoulder, the arquila, the weapons, the knee and the joints with black.","Highlight the black with Mechanicus Standard Grey.","Spot highlight that with Dawnstone.","Paint the flat area of the shoulder, the face area of the helm and small details with two coats of Wraithbone","Paint over that Iyanden Yellow.","Three to four thin coats over that with Yriel Yellow.","Highlight it with Phalanx Yellow.","Leadbelcher over the metal parts.","Wash that with Nuln Oil.","Highlight with Leadbelcher.","Paint Mournfang Brown over the leather.","Wash it with Nuln Oil.","Highlight it with Tuskgor Fur.","Paint wax with two coats of Evil Sunz Scarlet.","Wash it with Nuln Oil.","Highlight it with Evil Sunz Scarlet.","Paint the parchment with two coats of Coraxwhite.","Wash it with Nuln Oil.","Highlight it with Coraxwhite.","Texture past over the base","Paint that with Mounfang Brown.","Paint stones with Steel Legion Drab","Wash both with Agrax Earthshade.","Dry brush that with Tyrant Skull.","Dry brush the stones with Praxeti White.","Put a coat of matt varnish over everything."]}],"colours":[]},
+{"id":"1HTheQGuH6dsaNycZGthfG1QMOMTjl3LpqbgGScdKZNQ","name":"Iron Warrior - Painting Guide","faction":"Chaos Space Marines","sections":[{"name":"Infantry","steps":["Black Primer","Two coats of Black Metal (Scale75) over the model","Shining Silver (The Army Painters) on all trims or what should be gold","Contrast Nazdreg Yellow (Citadel) over all parts that should be gold","Contrast Iyanden Yellow (Citadel) over munition","Light dry brush of Leadbelcher (Citadel) over the model","Two coats of Khorne Red (Citadel) over cloth or similar things","Two coats of Steel Legion Drab (Citadel) over leather or similar things","Contrast Basilicanum Grey (Citadel) over joints, cabels, similar things.","A wash of Nuln Oil (Citadel) over the model","Layering or edge highlight of Khorne Red (Citadel) parts with Khorne Red (Citadel)","Layering or edge highlight of Khorne Red (Citadel) parts with Evil Sunz Scarlet (Citadel)","Edge highlight of Steel Legion Drab (Citadel) parts with Steel Legion Drab (Citadel)","Priming all hazard strip areas with Wraithbone (Citadel)","Iyanden Yellow (Citadel) over the Wraithbone (Citadel)","Matt Black (The Army Painters) stripes over the Iyanden Yellow (Citadel)","Prime the base with two coats of Doombull Brown (Citadel)","Martian Ironearth (Citadel) over the base","Martian Ironcrust (Citadel) over a few parts of the base","Wash the base with Reikland Fleshshade (Citadel)","Dry brush the base with Jokaero Orange (Citadel)","A light dry brush of the base with Kindleflame (Citadel)","A coat of Anti-Shine Matt Varnish (The Army Painters) over the model"]},{"name":"Vehicle","steps":[]}],"colours":[{"brand":"Citadel","paints":["Contrast Nazdreg Yellow","Leadbelcher","Khorne Red","Steel Legion Drab","Nuln Oil","Contrast Iyanden Yellow","Evil Sunz Scarlet","Wraithbone","Doombull Brown","Martian Ironearth","Martian Ironcrust","Reikland Fleshshade","Jokaero Orange","Contrast Basilicanum Grey"]},{"brand":"Scale75","paints":["Black Metal"]},{"brand":"The Army Painter","paints":["Shining Silver","Anti-Shine Matt Varnish"]}]},
+{"id":"1IZw318Uhx2jwuEpyKFQZHxAlVrwmJniT7ynT_IaJowA","name":"Han Solo (Han and Chewie, In It for the Money) - Painting Guide","faction":"Star Wars","sections":[{"name":"Stormtrooper Armour","steps":["Two coats of Brigade Grey (Warpaints)","Wash with Apothecary White (Warhammer Colours)","Layer with Brigade Grey (Warpaints)","Highlight with Matt White (Warpaints)"]},{"name":"Black Bodyglove and Joints","steps":["Two coats of Matt Black (Warpaints)","Highlight with Deep Grey (Warpaints)","Fine highlight with Uniform Grey (Warpaints)"]},{"name":"Hair (dark brown)","steps":["Two coats of Oak Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Layer with Oak Brown (Warpaints)","Highlight with Dryad Brown (Warpaints)"]},{"name":"Skin","steps":["Two coats of Barbarian Flesh (Warpaints)","Wash with Reikland Fleshshade (Warhammer Colours)","Layer with Barbarian Flesh (Warpaints)","Highlight with Pearl Skin (Warpaints)"]},{"name":"Blaster","steps":["Two coats of Matt Black (Warpaints)","Edge highlight with Deep Grey (Warpaints)","Fine edge highlight with Uniform Grey (Warpaints)"]},{"name":"Base (Death Star Floor)","steps":["Two coats of Ash Grey (Warpaints)","Recess wash the panel lines with Nuln Oil (Warhammer Colours)","Layer with Ash Grey (Warpaints)","Dry brush with Company Grey (Warpaints)","Black around the base with Matt Black (Warpaints)"]},{"name":"Floor Vents and Grilles","steps":["Two coats of Matt Black (Warpaints)","Dry brush with Deep Grey (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Apothecary White","Nuln Oil","Agrax Earthshade","Reikland Fleshshade"]},{"brand":"Army Painter","paints":["Brigade Grey","Matt White","Matt Black","Deep Grey","Uniform Grey","Oak Brown","Dryad Brown","Barbarian Flesh","Pearl Skin","Ash Grey","Company Grey"]}]},
+{"id":"1KNRrLMioadD4DDqb3B3SXIPddNoKr3KvqfSMDdy_uy4","name":"Ultramarines - Painting Guide","faction":"Space Marines","sections":[{"name":"How to do it","steps":["Armour Macragge Blue","Joints Mechanicus Standard Grey","Metal parts with Leadbelcher","Wash Joints and Leadbelcher with Nuln Oil","Highlight Metal parts with Shining Silver (The Army Painters)","Helm if Serg Mephiston Red","Recesses Nuln Oil","Macragge Blue Highlight with Crystal Blue (The Army Painter)","Mephiston Highlight Red Evil Sunz Scarlet","Joints Highlight Mechanicus Standard Grey","Weapons Black","Highlight Weapons with Mechanicus Standard Grey","Leather in Doombull Brown","Leather wash with Agrax Earthshade","Highlight leather with 1:1 mix Doombull Brown and White","Goldparts with Retributor Armour","Was gold with Reikland Flesh Shade","Highlight gold with Auric Armour Gold","Purification Seals with Genestealer Purple","Wash Purification Seal with Nuln Oil","Highlight Purification Seal with Genestealer Purple"]}],"colours":[]},
+{"id":"1KiLi77zfeo6lqpc0GStfUB1RVwydFRuZ4k71rak9CZI","name":"Alpha Legion - Painting Guide","faction":"Chaos Space Marines","sections":[{"name":"The model","steps":["Stuff and texture past on the base","Prime with black","Two to three coats of Leadbelcher","Two coats of Ironbreaker"]},{"name":"Black Parts","steps":["Corvus Black","Wash with Nuln Oil","Highlight with Mechanicus Standard Grey"]},{"name":"Silver Parts","steps":["Iron Warriors","Wash with Nuln Oil","Highlight with Shining Silver (The Army Painter)"]},{"name":"Leather Parts","steps":["Doombull Brown","Wash with Agrax Earthshade","Highlight with a 1:1 mix of Screaming Skull and Doombull Brown"]},{"name":"Gold Parts","steps":["Shining Silver","Nazdreg Yellow Contrast"]},{"name":"Armour Parts","steps":["Akhelian Green Contrast","Highlight with Shining Silver"]},{"name":"Battle Damage","steps":["Shining Silver"]},{"name":"Lenses","steps":["Black line","Mephiston Red","Evil Sunz Scarlet","Highlight the inner corner with Fire Dragon Bright","A dot pure white in the outer corner","If Lense is round, use Fire Dragon Bright on the bottom and the white in the right top part."]},{"name":"Base","steps":["Steel Legion Drab","Wash with Agrax Earthshade","Dry brush it with Tyrant Skull"]},{"name":"Stones","steps":["Dawnstone","Wash it with Nuln Oil","Dry brush it with Dawnstone Dry","Dry brush it with Praxeti White"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Steel Legion Drab on the rim","Woodland Turf on the base"]}],"colours":[{"brand":"Citadel","paints":["Corvus Black","Iron Warriors","Iron Breaker","Mechanicus Standard Grey","Leadbealcher","Doombull Brown","Screaming Skull","Mephiston Red","Evil Sunz Scarlet","Fire Dragon Bright","Steel Legion Drab","Dawnstone","Akhelian Green Contrast","Nazdreg Yellow Contrast","Nuln Oil","Agrax Earthshade","Tyrant Skull Dry","Dawnstone Dry","Praxeti White Dry"]}]},
+{"id":"1MGV0jR5c5OaWPXBqXRGN1-eU6COWZTioXvHgQi3cfxY","name":"Imperial Fists - Painting Guide","faction":"Space Marines","sections":[{"name":"The model","steps":["Stuff and texture past on the base","Prime with black","Two to three coats of Corax White"]},{"name":"Black Parts","steps":["Corvus Black","Wash with Nuln Oil","Highlight with Mechanicus Standard Grey"]},{"name":"Silver Parts","steps":["Leadbealcher","Wash with Nuln Oil","Highlight with Shining Silver (The Army Painter)"]},{"name":"Leather Parts","steps":["Doombull Brown","Wash with Agrax Earthshade","Highlight with a 1:1 mix of Screaming Skull and Doombull Brown"]},{"name":"Red Parts","steps":["Khorne Red","Wash with Agrax Earthshade","Highlight with Khorne Red","Extra highlight with Wazdakka Red"]},{"name":"Gold Parts","steps":["Retributor Armour","If ammunition wash with Nuln Oil","If it something else wash with Reikland Fleshshade","Highlight non ammunition with Auric Armour Gold"]},{"name":"Yellow Parts","steps":["Imperial Fist Contrast","Coat the model with gloss varnish","Pin wash with panel liner the recess","Clean up with cotton swab and white spirit","Use Basilicanum Grey for the recess if nessesery","Highlight Phalanx Yellow"]},{"name":"Battle Damage","steps":["Rhinox Hide","Highlight on the underside with Phalanx Yellow"]},{"name":"Lights on the Armour","steps":["Various bright colours"]},{"name":"Lenses","steps":["Black line","Mephiston Red","Evil Sunz Scarlet","Highlight the inner corner with Fire Dragon Bright","A dot pure white in the outer corner","If Lense is round, use Fire Dragon Bright on the bottom and the white in the right top part."]},{"name":"Beige Parts","steps":["Screaming Skull","Wash with Agrax Earthshade","Highlight with Screaming Skull"]},{"name":"Base","steps":["Steel Legion Drab","Wash with Agrax Earthshade","Dry brush it with Tyrant Skull"]},{"name":"Stones","steps":["Dawnstone","Wash it with Nuln Oil","Dry brush it with Dawnstone Dry","Dry brush it with Praxeti White"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Burnt Umber pigments","Steel Legion Drab on the rim","Jungle Turf on the base"]}],"colours":[{"brand":"Citadel","paints":["Corax White","Corvus Black","Mechanicus Standard Grey","Leadbealcher","Doombull Brown","Screaming Skull","Khorne Red","Wazdakka Red","Retributor Armour","Auric Armour Gold","Mephiston Red","Evil Sunz Scarlet","Fire Dragon Bright","Steel Legion Drab","Rhinox Hide","Dawnstone","Nuln Oil","Agrax Earthshade","Reikland Fleshshade","Imperial Fist Contrast","Basilicanum Grey Contrast","Tyrant Skull Dry","Dawnstone Dry","Praxeti White Dry"]}]},
+{"id":"1PD5G-2o_OTXTkoR89zUHDjkAtAWAFZPfyX7C-BUtMRM","name":"Votann - Painting Guide (2)","faction":"Leagues of Votann","sections":[{"name":"Clothes Part","steps":["Elemental Bolt The Army Paints","Wash with Kroxigor Scales Contrast","Layer with Elemental Bolt"]},{"name":"Plattling Part","steps":["Corax White","Recess wash with Apothecary White","Highlight with pure White"]}],"colours":[]},
+{"id":"1PspFK_dwBCLHmURxrhKbY7w9wHb-ZV9SUYauoo_TqPw","name":"Blood Ravens - Painting Guide","faction":"Space Marines","favorite":true,"sections":[{"name":"Armour","steps":["Two coats of Khorne Red (Warhammer Colours)","Wash with Nuln Oil (Warhammer Colours)","Layer with Khorne Red (Warhammer Colours)","Highlight with Evil Sunz Scarlet (Warhammer Colours)"]},{"name":"Inner Armour","steps":["Two coats of Stegadon Scale Green (Warhammer Colours)","Two washes of Nuln Oil (Warhammer Colours)"]},{"name":"Silver Parts","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Shining Silver (Warpaints)"]},{"name":"Gold Parts","steps":["Two coats of Greedy Gold (Warpaints)","Wash with Reikland Fleshshade (Warhammer Colours)","Highlight with Bright Gold (Warpaints)"]},{"name":"Black Parts and Aquila","steps":["Two coats of Matt Black (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Stegadon Scale Green (Warhammer Colours)","Highlight with 50:50 mix of Stegadon Scale Green (Warhammer Colours) and Screaming Skull (Warhammer Colours)"]},{"name":"Leather Parts","steps":["Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Leather Brown (Warpaints)","Highlight with Paratrooper Tan (Warpaints)"]},{"name":"Inner Pauldrons","steps":["Two coats of Skeleton Bone (Warpaints)","Wash only the edges with Seraphim Sepia Shade (Warhammer Colours)","Light highlight with Ancient Stone (Warpaints)"]},{"name":"Secondary Helm Colour","steps":["Two coats of Skeleton Bone (Warpaints)","Wash the whole helm with Seraphim Sepia Shade (Warhammer Colours)","Layer with Skeleton Bone (Warpaints)","Light highlight with Ancient Stone (Warpaints)"]},{"name":"Wax Parts","steps":["Two coats of Diabolic Plum (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Diabolic Plum (Warpaints)"]},{"name":"Parchment","steps":["Two coats of Skeleton Bone (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Highlight with Skeleton Bone (Warpaints)"]},{"name":"Green Lense","steps":["Two coats of Greenskin (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Highlight with Emerald Forest (Warpaints)","Highlight with Gladeshard (Warpaints)","Dot highlight with Matt Black (Warpaints) and Brigade Grey (Warpaints)"]},{"name":"Base","steps":["Balor Brown (Warhammer Colours)","Wash with Seraphim Sepia Shade (Warhammer Colours)","Dry brush with Balor Brown (Warhammer Colours)","Dry brush with Skeleton Bone (Warpaints)"]},{"name":"Stones","steps":["Two coats of Paratrooper Tan (Warpaints)","Wash with Seraphim Sepia Shade (Warhammer Colours)","Dry brush with Paratrooper Tan (Warpaints)","Dry brush with Tomb King Tan (Warpaints)","Dry brush with Skeleton Bone (Warpaints)","Edge highlight with Pale Sand (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Khorne Red","Evil Sunz Scarlet","Stegadon Scale Green","Screaming Skull","Balor Brown","Nuln Oil","Agrax Earthshade","Seraphim Sepia Shade","Reikland Fleshshade"]},{"brand":"Army Painter","paints":["Gun Metal","Shining Silver","Matt Black","Leather Brown","Paratrooper Tan","Skeleton Bone","Ancient Stone","Diabolic Plum","Greenskin","Emerald Forest","Gladeshard","Brigade Grey","Tomb King Tan","Pale Sand","Greedy Gold","Bright Gold"]}]},
+{"id":"1QIbZJGLvOCxAq8UDUc3FlEoI7eSIhW54BBO-giRa7wo","name":"Scions - Painting Guide","faction":"Astra Militarum","sections":[{"name":"Scions Trooper","steps":["Black Primer"]}],"colours":[]},
+{"id":"1UePu6ZIubotlirqQ0ExEoisOujlTqsPosHO1M5iai38","name":"Stormcasts Painting Guide","faction":"Stormcast Eternals","sections":[{"name":"Vindicators","steps":["Black Primer","All metal parts with two coats Leadbelcher (Citadel)","Wash with Contrast Basilicanum Grey (Citadel)","Layer all what will be dark silver with Leadbelcher (Citadel)","Paint all gold parts with Shining Silver (The Army Painter)","Edge highlight Leadbelcher (Citadel) with Shining Silver (The Army Painter)","Paint all turquoise parts with two coats of Hydra Turquoise (The Army Painter)","Wash the Hydra Turquoise (The Army Painter) with Nuln Oil (Citadel)","Layer that with Hydra Turquoise (The Army Painter).","Paint all purple parts with two to three coats of Genestealer Purple (Citadel).","Wash the Genestealer Purple (Citadel) with Nuln Oil (Citadel).","Layer that with Genestealer Purple (Citadel)","Put Contrast Nazdreg Yellow (Citadel) over all Shining Silver (The Army Painter) that will be gold","Highlight Hydra Turquoise (The Army Painter) with a 1:1 mix of Hydra Turquoise (The Army Painter) and Matt White (The Army Painter)","Highlight Genestealer Purple (Citadel) with a 1:1 mix of Genestealer Purple (Citadel) and Matt White (The Army Painter)","Paint all leather with two coats of Doombull Brown (Citadel)","Wash the Doombull Brown (Citadel) with Nuln Oil (Citadel)","Paint the base with Steel Legion Drab (Citadel)","Wash the Steel Legion Drab (Citadel) with Agrax Earthshade (Citadel)","Paint stones with Dawn Stone (Citadel).","Wash the Dawn Stone (Citadel) with Nuln Oil (Citadel)","Dry brush the Dawn Stone (Citadel) with Dawn Stone (Citadel) and Phaxeti White (Citadel).","Dry brush the base with Tyrant Skull (Citadel)","A coat of Anti-Shine Matt Varnish (The Army Painter) over the miniatur.","Put Woodland Tuft on the base."]}],"colours":[]},
+{"id":"1UhEJO-hu7LEyqvmca57Ld4n169F_-N9_E2Ruun3a1qE","name":"Adeptus Arbites - Painting Guide","faction":"Imperial Agents","sections":[{"name":"The model","steps":["Prime with black primer","over the model Black (Game Color)"]},{"name":"Armour Parts","steps":["Edge highlight Mephiston Red","finer edge highlight Evil Sunz Scarlet","Glaze with Fluorescent Red (Game Color)"]}],"colours":[]},
+{"id":"1WTz8eTG4jwafidVPNwr5joQnf6CAId0abELYWPxMPjk","name":"Sister Gold - Painting Guide (The Army Painter)","faction":"Adepta Sororitas","sections":[{"name":"The model","steps":["Prime with black"]},{"name":"Golden Armour","steps":["Three coats with Bright Gold (Warpaints)","Wash with Seraphim Sepia Shade (Citadel)","Highlight with 50:50 mix Bright Gold (Warpaints)/Shining Silver (Warpaints)"]},{"name":"Leather Parts","steps":["Two coats of Dryad Brown (Warpaints)","Two washes of Reikland Fleshshade (Citadel)","Highlight with Dryad Brown (Warpaints)","Highlight with Fur Brown (Warpaints)"]},{"name":"Silver Parts","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Dark Silver Parts","steps":["Two coats of Gun Metal (Warpaints)","Two washes of Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Lense","steps":["Two coats of Pure Red (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Pure Red (Warpaints)","Inner corner Raging Rose (Warpaints)"]},{"name":"White Parts","steps":["Two coats of Brigade Grey (Warpaints)","Wash with Apothecary White Contrast (Citadel)","Highlight with Brigade Grey (Warpaints)","Highlight with Pure White (Warpaints)"]},{"name":"Gold Parts","steps":["Two coats of Greedy Gold (Warpaints)","Wash with Reikland Fleshshade (Citadel)","Highlight with Bright Gold (Warpaints)","Highlight with Shining Silver (Warpaints)"]},{"name":"Inner Coat","steps":["Two coats with Basilisk Red (Warpaints)","Wash with Carroburg Crimson Shade (Citadel)","Layer with Basilisk Red (Warpaints)","Layer/Highlight with Wyvern Fury (Warpaints)"]},{"name":"Outer Coat","steps":["Two coats with Magecast Magenta (Warpaints)","Wash with Druchii Violet Shade (Citadel)","Layer with Magecast Magenta (Warpaints)"]},{"name":"Wax Parts","steps":["Two"]},{"name":"Skin","steps":["Two coats of Brigade Grey (Warpaints)","Guilliman Flesh Contrast (Citadel)"]},{"name":"Base and Stones","steps":["Earth Texture","Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Dry brush with Leather Brown (Warpaints)","Dry brush with Skeleton Bone (Warpaints)"]},{"name":"Stones","steps":["Two coats of Deep Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight or Dry Brush with Uniform Grey (Warpaints)","Highlight or Dry Brush with Ash Grey (Warpaints)","Highlight or Dry Brush with Company Grey (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish (Vallejo)","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Druchii Violet Shade","Agrax Earthshade","Nuln Oil","Carroburg Crimson Shade","Seraphim Sepia Shade","Apothecary White Contrast","Reikland Fleshshade","Agrax Earthshade"]},{"brand":"Army Painter","paints":["Bright Gold","Shining Silver","Gun Metal","Pure Red","Brigade Grey","Pure White","Greedy Gold","Basilisk Red","Wyvern Fury","Magecast Magenta","Dryad Brown","Fur Brown","Skeleton Bone","Deep Grey","Uniform Grey","Company Grey"]}]},
+{"id":"1XIQ_GAdg7PJouUJFVCVWJ3KEj_b8sW7Uexkj6warqD0","name":"Word Bearer - Painting Guide","faction":"Chaos Space Marines","sections":[{"name":"The model","steps":["Prime with black"]},{"name":"Armour","steps":["Two to three coats of Khorne Red (Citadel)","Wash with Nuln Oil (Citadel)","Layer with Khorne Red (Citadel)","Layer and Highlight with 50:50 mix Khorne Red (Citadel) and Wazdakka Red (Citadel)","Highlight with Wazdakka Red (Citadel)"]},{"name":"Silver Trims Parts","steps":["Two to three coats of Shining Silver (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver"]},{"name":"Joints","steps":["Deep Grey (Warpaints)","Two washes of Nuln Oil (Citadel)"]},{"name":"Black Parts","steps":["Matt Black (Warpaints)","Highlight with 50:50 mix of Stegadon Scale Green (Citadel) and Screaming Skull (Citadel)"]},{"name":"Leather Parts","steps":["Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Highlight with Paratrooper Tan (Warpaints)"]},{"name":"Plume Parts","steps":["Black like the black parts.","Two coats of Deep Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Ash Grey (Warpaints)"]},{"name":"Silver Other Parts","steps":["Gun Metal (Warpaints)","Wash with coats of Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Green Lense","steps":["Eternal Hunt (Warpaints)","Wash with Nuln Oil (Citadel)","Emerald Forest (Warpaints)","Leafy Green (Warpaints)","Outer corner a Black dot and over that a White dot"]},{"name":"Gold Parts","steps":["Two coats of Necron Gold (Scale 75)","Wash with Nuln Oil (Citadel)","Highlight with Necron Gold (Scale 75)"]},{"name":"Bone Colour Parts","steps":["Skeleton Bone (Warpaints)","If bone wash Nuln Oil (Citadel)","If parchment wash Agrax Earthshade (Citadel)","Highlight with Skeleton Bone (Warpaints)"]},{"name":"Base","steps":["Earth Texture","Dust Bowl (Two Thin Coats)","Wash with Agrax Earthshade (Citadel)","Wash with Reikland Fleshshade (Citadel)","Dry Brush with Dust Bowl (Two Thin Coats)","Dry Brush with Dragon Fangs (Two Thin Coats)","Dry Brush with Skeleton Legion (Two Thin Coats)","Dry Brush with Screaming Skull (Citadel)"]},{"name":"Base/ Stones","steps":["Deep Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Dry Brush with Ash Grey (Warpaints)","Dry Brush with Brigade Grey (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Leadbealcher","Khorne Red","Wazdakka Red","Mechanicus Standard Grey","Administratrum Grey","Stegadon Scale Green","Nuln Oil","Agrax Earthshade","Reikland Fleshshade","Screaming Skull","Tyrant Skull Dry"]},{"brand":"Army Painter","paints":["Shining Silver","Matt Black","Eternal Hunt","Emerald Forest","Leafy Green"]},{"brand":"Scale75","paints":["Necron Gold"]}]},
+{"id":"1Z1uWegTfrIhT5UXvgTiNV5A65ZXiYfH7-STZyBQPa64","name":"Drukhari - Painting Guide","faction":"Drukhari","sections":[{"name":"The model","steps":["Prime with black primer","over the model Black (Game Color)"]},{"name":"Armour Parts","steps":["Edge highlight Mephiston Red","finer edge highlight Evil Sunz Scarlet","Glaze with Fluorescent Red (Game Color)"]},{"name":"Weapon and Silver Parts","steps":["Leadbelcher over the weapon","Balthasar Gold over the details","Wash with Nuln Oil","Highlight the Leadbelcher with Shing Silver","Highlight the Balthasar Gold with Runelord Brass"]},{"name":"Cloth Parts","steps":["Screaming Skull","Wash with Reikland Fleshshade","Highlight with Screaming Skull"]},{"name":"Hair and Lense Parts","steps":["Warpstone Glow","Wash with Nuln Oil","Highlight with Warpstone Glow","Highlight with Moot Green","Glaze with Fluorescent Green"]},{"name":"Leather Parts","steps":["Black","Highlight with Mechanicus Standard Grey"]},{"name":"Base","steps":["Mechanicus Standard Grey","Wash with Nuln Oil","Dry brush with Dawn Stone Dry","Dry brush with Praxet White","White stripes with White","Dry brush with Dawn Stone Dry"]}],"colours":[]},
+{"id":"1bv5fiE-Yxs8y-kgHv_LwiyCl4mf4h9X5p5YHy5wZu08","name":"Orks - Painting Guide (The Army Painter)","faction":"Orks","sections":[{"name":"The model","steps":["Prime with black"]},{"name":"Skin","steps":["Two coats with Greenskin (Warpaints)","Wash with Agrax Earthshade (Citadel)","Layer with Greenskin (Warpaints)","Layer with 50:50 Mix Greenskin (Warpaints) and Wild Green (Warpaints)","Highlight with Wild Green (Warpaints)","Light Highlight with Leafy Green (Warpaints)"]},{"name":"Teeth","steps":["Three coats with Skeleton Bone (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Skeleton Bone (Warpaints)","Highlight with Ancient Stone (Warpaints)"]},{"name":"Lips Innerspace","steps":["Two coats with Barbarian Flesh (Warpaints)","Wash with Druchii Violet Shade (Citadel)"]},{"name":"Blue clothe","steps":["Two coats with Crystal Blue (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Crystal Blue (Warpaints)","Highlight with Ancient Stone (Warpaints)","Highlight with Arctic Gem (Warpaints)"]},{"name":"Blue metal","steps":["Two coats with Crystal Blue (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Crystal Blue (Warpaints)","Stippel with Matt Black (Warpaints)","Battle Damage with Shining Silver (Warpaints)"]},{"name":"Leather Parts","steps":["Two coats of Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Highlight with Leather Brown (Warpaints)","Highlight with Paratrooper Tan (Warpaints)","Dot highlight with Skeleton Bone (Warpaints)"]},{"name":"Silver Parts","steps":["Two coats of Gun Metal (Warpaints)","Wash two coats of Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Copper Parts","steps":["Two coats of Weapon Bronze (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"White Parts","steps":["Two coats of Brigade Grey (Warpaints)","Light stippling with Matt Black (Warpaints)","Light Wash with Seraphim Sepia Shade (Citadel)","Battle Damage with Crystal Blue (Warpaints)"]},{"name":"Black Parts","steps":["Two Two coats of Stegadon Scale Green (Citadel)","Two washes of Nuln Oil (Citadel)","Highlight with Stegadon Scale Green (Citadel)"]},{"name":"Ammunition","steps":["Highlight"]},{"name":"Bone Colour Parts","steps":["Two"]},{"name":"Yellow Parts","steps":["Two"]},{"name":"Base and Stones","steps":["Earth Texture","Three coats of Molten Lava (Warpaints)","Wash with Reikland Fleshshade (Citadel)","Dry brush with Burning Ore (Warpaints)","Dry brush with Ryza Rust Dry (Citadel)","Dry brush with Jokaero Orange (Citadel)","Light dry brush with Skeleton Bone (Warpaints)"]},{"name":"Stones","steps":["Two coats of Skeleton Bone (Warpaints)","Wash with Seraphim Sepia Shade (Citadel)","Dry brush with Skeleton Bone (Warpaints)","Dry brush with Ancient Stone (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Druchii Violet Shade","Agrax Earthshade","Nuln Oil","Seraphim Sepia Shade","Stegadon Scale Green","Jokaero Orange","Ryza Rust Dry"]},{"brand":"Army Painter","paints":["Greenskin","Wild Green","Leafy Green","Skeleton Bone","Pure Red","Ancient Stone","Barbarian Flesh","Weapon Bronze","Ancient Stone","Crystal Blue","Arctic Gem","Matt Black","Shining Silver","Leather Brown","Paratrooper Tan","Gun Metal","Molten Lava","Burning Ore"]}]},
+{"id":"1e8AWsJZUB8h_Eee8lZyPHsq8kTvfaXvetk9KDTD1NgI","name":"Shiny Space Marines - Painting Guide","faction":"Space Marines","sections":[{"name":"How to do it","steps":["Leadbelcher over all except the gold parts. (two coats)","Nuln Oil over all that's metal.","Dry Brush with Stomhost Silver.","Reikland Fleshshade over the hands, feet, facepart of the helm.","Agrax Earthshade over the weapon, in the recess from the joints,the hands, feet, facepart of the helm.","Nuln Oil over the weapon, cables and into the recess from the joints.","Nuln Oil over the weapon and into the recess from the joints. <- Next Step","Retributor Armour on the golden parts. (two to three coats)","Reikland Fleshshade over the gold parts.","Highlight the gold with Auric Armour Gold.","Shade the recess of the gold parts with Nuln Oil.","Mournfang Brown over the leather (two coats)","Nuln Oil over the leather.","Highlight with Tuskgor Fur over the leather.","Corax White as base for the lenses.","Blood Red Contrast over the lenses.","Screaming Skull over the parchment.","Agrax Earhtshade over the parchment.","Highlight the parchment with Screaming Skull.","Khorne Red (two coats) on the wax of the purity seals and robe.","Nuln Oil over the purity seals and robe.","Layer of Khorne Red over the higher areas of the robe.","Highlight the purity seal and robe with Wazdakka Red.","A coat of Matt Varnish, I use Anti-Shine Matt Varnish from Army Painter.","Base, Agrellan Badlands.","One coat of Steel Legion Drab over the base.","Two coats of Agrax Earthshade over the base","Dry brush with the base with Tyrant Skull.","Put one or two Mountain Turfs from Army Painter on the base."]}],"colours":[]},
+{"id":"1faI7ASUMLGIL2ZcYRbJoRKo6kS7w808cTmkx-0PhPlo","name":"Elesh Norn Tyranids - Painting Guide","faction":"Tyranids","sections":[{"name":"The model","steps":["Prime in black"]},{"name":"Red Parts","steps":["Two coats of Deep Red(Scale75)","Wash with Nuln Oil","Highlight with Deep Red(Scale75)","Highlight the Deep Red with Blood Red(Scale75)","Highlight the Blood Red with Antares Red(Scale75)","Highlight the Antares Red again with Antares(Scale75)"]},{"name":"White Parts","steps":["Two coats of Corax White","Two coats of Soulblight Grey Shade","Highlight with Corax White","Second highlight with pure White","Recesses wash with Nuln Oil"]},{"name":"Yellow Parts (eyes)","steps":["Two coats of Coarx White from the white parts step","Imperial Yellow Contrast","Pure Black for the pupil"]},{"name":"Base Grey Parts","steps":["Textur Paint","Graphen Grey(Scale75)","Wash with Nuln Oil","Dry Brush with Graphen Grey(Scale75)","Dry Brush with Praxeti White"]},{"name":"Base Red Parts","steps":["Two coats of Deep Red(Scale75)","Wash with Nuln Oil","Dry brush with Deep Red(Scale75)","Dry brush the Deep Red with Blood Red(Scale75)","Dry brush the Blood Red with Antares Red(Scale75)","Highlight the Antares Red again with Antares(Scale75)"]},{"name":"Last Steps","steps":["Polyurethane Ultra Matt Varnish (Vallejo)","Black rim for the base"]}],"colours":[]},
+{"id":"1hQskFoPrIW9-Dn2JQBpaVGHF9Uj23Y5_wu6ne1Zicm0","name":"Thousand Sons - Painting Guide","faction":"Thousand Sons","sections":[{"name":"The model","steps":["Prime with black","Three coats Thousand Sons","Wash with Nuln Oil"]},{"name":"Gold Parts","steps":["Glistening Gold (Two Thin Coats)","Wash with Aggaros Dunes Contrast","Highlight with Canoptek Alloy"]},{"name":"Blue Armour Parts","steps":["Three coats Thousand Sons","Wash with Nuln Oil","Layer with Thousand Sons","Layer with 1:1 mix Thousand Sons Ahriman Blue"]},{"name":"Joints","steps":["Black (Vallejo Game Color)"]},{"name":"Cloth Parts","steps":["Two to three coats of Blue Horror","Highlight 1:1 mix Blue Horror Pure White"]},{"name":"Silver Parts","steps":["Leadbelcher","Wash with Nuln Oil","Highlight with Shining Silver"]},{"name":"Red Lense","steps":[]},{"name":"Green Lense","steps":["Warpstone Glow","Wash with Nuln Oil","Warpstone Glow","Moot Green"]},{"name":"Gold Parts","steps":["Two coats of Glistening Gold","Wash with Aggaros Dunes","Highlight with Canoptek Alloy"]},{"name":"Bone Colour Parts","steps":["Screamer Skull","If bone wash Nuln Oil","If parchment wash Agrax Earthshade","Highlight with Screamer Skull"]},{"name":"Yellow Parts","steps":["Corax White","Imperial Fist Yellow Contrast"]},{"name":"Base and Stones","steps":["Earth Texture","Two coats of Ultramarine (AK)","Two coats of a wash with Drakenhof Nightshade","Dry brush with Ultramarine (AK)","Dry brush with Sky Blue (Scale)","Dry brush with Dry Skink Blue"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Balthasar Gold","Leadbealcher","Runelord Brass","Khorne Red","Wazdakka Red","Mechanicus Standard Grey","Mephiston Red","Evil Sunz","Fire Dragon Bright","Nuln Oil","Agrax Earthshade","Skink Blue Dry","Kabalite Green","Warpstone Glow","Moot Green","Corax White","Imperial Yellow Contrast"]},{"brand":"Army Painter","paints":["Shining Silver"]},{"brand":"Scale75","paints":["Sky Blue"]},{"brand":"AK","paints":["Ultramarine"]},{"brand":"Vallejo","paints":["Black Game Color"]}]},
+{"id":"1iZFOUaOJ2J-mOgE6D-Uag58lKNBSgbPwWLZQ-vEaIqA","name":"Shiny Tyranids - Painting Guide","faction":"Tyranids","sections":[{"name":"How to do it","steps":["Leadbelcher over all except the gold parts. (two coats)","Nuln Oil over all that's metal.","Dry Brush with a light Silver.","Reikland Fleshshade over wings, hoofs, the claws and the teeth.","Agrax Earthshade over the wings, the weapon, in the recess from the joints , the hoofs, the claws and the teeth.","Reikland Fleshshade over wings.","A light Silver over the tongue.","Two coats of Carroburg Crimson over the tongue.","Two coats of Druchii Violet over brains and tentacles.","Nuln Oil over the weapon and into the recess from the joints.","Nuln Oil again over the weapon.","Retributor Armour on the golden parts. (two to three coats)","Reikland Fleshshade over the gold parts.","Highlight the gold with Auric Armour Gold.","Shade the recess of the gold parts with Nuln Oil.","Mephiston Red over the eyes.","Nuln Oil over the eyes.","Layer Mephiston Red over the eyes.","Layer Evil Sun Scarlet over the eyes","Typhus Corrosion over base elemente metal.","Dry brush with Ryza Rust Dry over base elements metal.","Two coats of Screaming Skull over building elements.","Wash with Seraphim Sepia over building elements.","Dry brush with Tyrant Skull over building elements.","Two coats of Mechanicus Standard Grey over stones","Nuln Oil over the stones.","Dry brush with Dawnstone Dry over the stones.","Dry brush with Praxeti White Dry over the stones.","For the Base Texture Paint.","One coat of Steel Legion Drab over the base.","Two coats of Agrax Earthshade over the base","Dry brush the base with Steel Legion Drab","Dry brush the base with Tyrant Skull.","Polyurethane Ultra Matt Varnish (Vallejo)"]}],"colours":[{"brand":"Citadel","paints":["Leadbelcher","Nuln Oil","Reikland Fleshshade","Carroburg Crimson","Druchii Violet","Retributor Armour","Auric Armour Gold"]}]},
+{"id":"1ijrgyXWn7E6JX5sJ6MtWfX6mSSkybJtyuFGopYgMTE8","name":"Death Guard - Painting Guide","faction":"Death Guard","sections":[{"name":"The model","steps":["Prime with black primer","over the model Black (Game Color)"]},{"name":"Armour Parts","steps":["Edge highlight Mephiston Red","finer edge highlight Evil Sunz Scarlet","Glaze with Fluorescent Red (Game Color)"]}],"colours":[]},
+{"id":"1kWRbNahpx0YAqe7ugw63YdrAP1vYa6f0IUj9BhTK7k8","name":"Flesh-Eater-Courts Painting Guide","faction":"Flesh-eater Courts","sections":[{"name":"Primer","steps":["black"]},{"name":"Skin","steps":["two to three coats Grey Seer over the skin","Militarum Green Contrast over the skin","highlight with Death Guard Green","highlight that with Elysian Green","highlight that with Ogryn Camo"]},{"name":"Wings","steps":["highlight the Grey Seer with a 1:1 mix Grey Seer and pure White","a coat of Blood Angel Contrast over the wings"]},{"name":"Tongue","steps":["a coat of Baal Red"]},{"name":"Horns","steps":["two coats of Ushabti Bone","wash with Agrax Earthshade","highlight with Ushabti Bone","highlight that with Screaming Skull"]},{"name":"Bones","steps":["two coats of Screaming Skull","wash with Nuln Oil","Highlight with Screaming Skull or Tyrant Skull Dry"]},{"name":"Leather Cloth","steps":["two coats of Steel Legion Drab","wash with Agrax Earthshade","highlight with Screaming Skull"]},{"name":"Rope","steps":["two coats of Steel Legion Drab","wash with Nuln Oil"]},{"name":"Bronze Metal","steps":["two coats of Balthasar Gold","wash with Agrax Earthshade","highlight with Runelord Brass","highlight with Shining Silver"]},{"name":"Silver Metal","steps":["two coats of Leadblelcher","wash with Nuln Oil","wash with Agrax Earthshade","highlight with Shining Silver"]},{"name":"Fur","steps":["two coats of Eshin Grey","highlight with Dawnstone","wash with Nuln Oil","highlight with Dawnstone","highlight that with Administratum Grey"]},{"name":"Claws","steps":["two coats of Black from Vallejo","highlight with Dawnstone","highlight that with Administratum Grey"]},{"name":"Eyes","steps":["two coats of Black from Vallejo","a dot with Corax White"]},{"name":"Teeth","steps":["two coats of Corax White","a wash with Apothecary White Contrast","recess wash with Nuln Oil","highlight with Corax White","highlight that with pure White"]},{"name":"Base Earth","steps":["two coats of Steel Legion Drab","a wash with Nuln Oil","a wash with Agrax Earthshade","dry brushing with Steel Legion Drab","dry brushing with Tyrant Skull Dry"]},{"name":"Base Ruines and Stones","steps":["two coats of Dawnstone","a wash with Nuln Oil","dry brushing with Dawnstone Dry","dry brushing with Praxeti White"]}],"colours":[]},
+{"id":"1pzsv6NM-buf-UvCr8HdZ0lCzm3Wo_lU3McNdtT-qYzw","name":"Tomb Kings of Khemri - Painting Guide","faction":"Tomb Kings of Khemri","sections":[{"name":"Bone","steps":["Black Primer","Two to three coats of Ushabti Bone","Wash with Seraphim Sepia","Dry brush with Tyrant Skull"]},{"name":"Base","steps":["Desert Sand AK Base","Wash with Seraphim Sepia","Dry brush with Tyrant Skull"]},{"name":"Blue Parts","steps":["Two to three coats of Witching Hour Blue (Two Thin Coats)","Wash with Nuln Oil","Highlight with Witching Hour Blue (Two Thin Coats)"]},{"name":"Violet Blue","steps":["Two to three coats of Warlord Purple (Vallejo)","Wash with Nuln Oil","Highlight with 1:1 mix Warlord Purple/Ushabti Bone"]},{"name":"Wood Parts","steps":["Two to three coats of Steel Legion Drab","Wash with Agrax Earthshade","Highlight with Steel Legion Drab"]},{"name":"Gold Parts","steps":["One to two coats of Glistening Gold (Two Thin Coats)","Wash with Aggaros Dunes","Highlight with Canoptek Alloy"]},{"name":"Metal Parts","steps":["One to two coats of Leadbelcher","Wash with Nuln Oil","Rust wash with Reikland Fleshshade"]}],"colours":[]},
+{"id":"1rjelnix6JLx-GeFxhsdKxBZq8iamhq0NsXhh4a_7E_M","name":"Cult of the Golden Future - Painting Guide","faction":"Genestealer Cults","sections":[{"name":"How to do it","steps":["Leadbelcher over all except the gold parts. (two coats)","Nuln Oil over all that's metal.","Dry Brush with Stomhost Silver.","Reikland Fleshshade over hoofs, the claws, the teeth and the tongue.","Agrax Earthshade over the weapon, in the recess from the joints , the hoofs, the claws, the teeth and the tongue.","Nuln Oil over the weapon and into the recess from the joints.","Nuln Oil over the weapon.","Retributor Armour on the golden parts. (two to three coats)","Reikland Fleshshade over the gold parts.","Highlight the gold with Auric Armour Gold.","Shade the recess of the gold parts with Nuln Oil.","Corax White as base for the eyes.","Blood Red Contrast over the eyes.","Base, Agrellan Badlands.","One coat of Steel Legion Drab over the base.","Two coats of Agrax Earthshade over the base","Dry brush with the base with Tyrant Skull."]}],"colours":[]},
+{"id":"1sewo2HG8TrTUqdV_zH_Z8a75aGhnf3Xvzu7CSVpLiQs","name":"Necrons - Painting Guide","faction":"Necrons","sections":[{"name":"The model","steps":["Prime with black","Two coats of Leadbelcher","Wash with Nuln Oil","Dry brush with Shining Silver","Seraphim Sepia in the joints"]},{"name":"Blue Parts","steps":["Two coats of Sotek Green","Dry brush with Skink Blue","Dry brush with Tyrant Skull"]},{"name":"Green Parts","steps":["Kabalite Green","Warpstone Glow","Moot Green","1:1 mix Moot Green and pure White","Techno Green"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour","Wash with Nuln Oil","Highlight with Shining Silver"]},{"name":"Dark Weapon Parts","steps":["Wash two coats of Nuln Oil","Wash Agrax Earthshade"]},{"name":"Base","steps":["Armageddon Dust","Dry brush it with Tyrant Skull"]},{"name":"Stones","steps":["Armageddon Dust","Dry brush it with Tyrant Skull"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Mountain Turf on the base"]}],"colours":[{"brand":"Citadel","paints":["Leadbealcher","Sotek Green","Kabalite Green","Warpstone Glow","Moot Green","Nuln Oil","Agrax Earthshade","Skink Blue Dry","Tyrant Skull Dry"]},{"brand":"Army Painter","paints":["Shining Silver"]},{"brand":"Scale75","paints":["Techno Green FX Fluor"]}]},
+{"id":"1t3zq0dQ1lQnfr4Wl-iJ-FQI4AmsyKGIL1dMlTe7IDHI","name":"Princess Leia, Charming to the Last - Painting Guide","faction":"Star Wars","favorite":true,"sections":[{"name":"White Clothes","steps":["Two coats of Brigade Grey (Warpaints)","Wash with Apothecary White (Warhammer Colours)","Layer with Brigade Grey (Warpaints)","Highlight with Matt White (Warpaints)"]},{"name":"Belt","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Layer with Shining Silver (Warpaints) on the plates","Dot highlight with Matt White (Warpaints) on the plate corners"]},{"name":"Blaster","steps":["Two coats of Matt Black (Warpaints)","Edge highlight with Deep Grey (Warpaints)","Fine edge highlight with Uniform Grey (Warpaints)"]},{"name":"Hair","steps":["Two coats of Oak Brown (Warpaints)","Wash with Agrax Earthshade (Warhammer Colours)","Layer with Oak Brown (Warpaints)","Highlight with Fur Brown (Warpaints)"]},{"name":"Skin","steps":["Two coats of Barbarian Flesh (Warpaints)","Wash with Reikland Fleshshade (Warhammer Colours)","Layer with Barbarian Flesh (Warpaints)","Highlight with Pearl Skin (Warpaints)"]},{"name":"Base (Death Star Floor)","steps":["Two coats of Ash Grey (Warpaints)","Recess wash the panel lines with Nuln Oil (Warhammer Colours)","Layer with Ash Grey (Warpaints)","Dry brush with Company Grey (Warpaints)","Black around the base with Matt Black (Warpaints)"]},{"name":"Base (Sand)","steps":["Balor Brown (Warhammer Colours)","Wash with Seraphim Sepia Shade (Warhammer Colours)","Dry brush with Balor Brown (Warhammer Colours)","Dry brush with Skeleton Bone (Warpaints)"]},{"name":"Console on the Base (Worn Metal)","steps":["Two coats of Matt Black (Warpaints)","Heavy dry brush with Rough Iron (Warpaints)","Wash with Nuln Oil (Warhammer Colours)","Recess wash the corners and buttons with Agrax Earthshade (Warhammer Colours)","Sponge chipping on the edges with Gun Metal (Warpaints)","Fine scratches and edge highlights with Shining Silver (Warpaints)"]}],"colours":[{"brand":"Warhammer Colours","paints":["Apothecary White","Nuln Oil","Agrax Earthshade","Reikland Fleshshade","Balor Brown","Seraphim Sepia Shade"]},{"brand":"Army Painter","paints":["Brigade Grey","Matt White","Gun Metal","Matt Black","Deep Grey","Uniform Grey","Oak Brown","Fur Brown","Barbarian Flesh","Pearl Skin","Ash Grey","Company Grey","Shining Silver","Rough Iron","Skeleton Bone"]}]},
+{"id":"1u8QuIwCBkWoBgtSv0fT94m4762V7hO8GWqcH2FSW5UM","name":"Escher Gang Painting Guide","faction":"Necromunda","sections":[{"name":"Pants","steps":["Two coats Witching Hour Blue (Two Thin Coats)"]},{"name":"Boots","steps":["Stegadone Scale Green","Wash with Nuln Oil"]},{"name":"Top","steps":["Mephisto Red"]}],"colours":[]},
+{"id":"1ztLf22kQEYAcOnioDL8zQireq1XoOzzu2Forq7vEIOU","name":"Death Korps of Krieg - Painting Guide","faction":"Astra Militarum","sections":[{"name":"The model","steps":["Prime with black"]},{"name":"Outer trench coat","steps":["Two coats of Thunderous Blue (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Thunderous Blue (Warpaints)","Highlights with Stratos Blue (Warpaints)"]},{"name":"Inner trench coat","steps":["Two coats of Wolf Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Wolf Grey (Warpaints)","Highlights with Runic Cobalt (Warpaints)"]},{"name":"Armour Silver","steps":["Two coats of Gun Metal (Warpaints)","Two time wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Rest Silver Parts","steps":["Two coats of Gun Metal (Warpaints)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Red Lense","steps":["Two coats of Pure Red (Warpaints)","Wash with Nuln Oil (Citadel)","Layer with Pure Red (Warpaints)"]},{"name":"Black Parts","steps":["Matt Black (Warpaints)","Highlight with Uniform Grey (Warpaints)"]},{"name":"Yellow Parts","steps":["Two coats of Balor Brown (Citadel)","Wash with Seraphim Sepia Shade (Citadel)","Highlight with Balor Brown (Citadel)"]},{"name":"Gold Parts","steps":["Two coats of Retributor Armour (Citadel)","Wash with Nuln Oil (Citadel)","Highlight with Shining Silver (Warpaints)"]},{"name":"Brown Leather Parts","steps":["Two coats of Dryad Brown (Warpaints)","Wash with Reikland Fleshshade (Citadel)","Highlight with Leather Brown (Warpaints)","Highlight with Paratrooper Tan (Warpaints)"]},{"name":"Beige Colour Parts","steps":["Two coats of Skeleton Bone (Warpaints)","Wash with Seraphim Sepia Shade (Citadel)","Layer with Skeleton Bone (Warpaints)","Highlight with Ancient Stone (Warpaints)"]},{"name":"Base","steps":["Earth Texture","A coat with Matt Black (Warpaints)","Two coats with Leather Brown (Warpaints)","Wash with Agrax Earthshade (Citadel)","Dry brush with Leather Brown (Warpaints)","Dry brush with Paratrooper Tan (Warpaints)"]},{"name":"Stones","steps":["Two coats of Deep Grey (Warpaints)","Wash with Nuln Oil (Citadel)","Dry brush with Deep Grey (Warpaints)","Dry brush with Ash Grey (Warpaints)"]},{"name":"Last Steps","steps":["Vanish the model with matt varnish","Black around the base"]}],"colours":[{"brand":"Citadel","paints":["Nuln Oil","Retributor Armour","Reikland Fleshshade","Seraphim Sepia Shade","Balor Brown"]},{"brand":"Warpaints","paints":["Thunderous Blue","Stratos Blue","Wolf Grey","Runic Cobalt","Gun Metal","Shining Silver","Pure Red","Matt Black","Deep Grey","Dryad Brown","Paratrooper Tan","Skeleton Bone","Ancient Stone","Leather Brown","Ash Grey"]}]}
+]};
+
+// ---------- Konfiguration ----------
+const GH = { owner: "KamiSkript", repo: "painting-guides", path: "guides.json", branch: "main" };
+const API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+const RAW = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/${GH.path}`;
+const LS_DATA = "pg_data_v1", LS_TOKEN = "pg_token", LS_PENDING = "pg_pending";
+const docUrl = id => "https://docs.google.com/document/d/" + id + "/edit";
+const isDocId = id => /^[A-Za-z0-9_-]{30,}$/.test(id || "");
+
+// ---------- Zustand ----------
+const S = { guides: [], customFactions: [], sel: "__fav", open: null, editing: null, isNew: false, q: "", loaded: false, busy: false, sha: null, pending: false, syncState: "" };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+function setStatus(msg, kind) { const el = $("#status"); el.textContent = msg || ""; el.className = "status" + (kind ? " " + kind : ""); }
+function setSync(kind, text) { $("#sync").innerHTML = `<span class="dot ${kind}"></span><span>${esc(text)}</span>`; }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+// ---------- Fraktionen ----------
+function allFactions() {
+  const list = FACTIONS.map(f => ({ ...f }));
+  for (const c of S.customFactions) if (!list.some(f => f.name.toLowerCase() === c.name.toLowerCase())) list.push({ name: c.name, sys: c.sys || "other", keys: [] });
+  for (const g of S.guides) if (g.faction && !list.some(f => f.name.toLowerCase() === g.faction.toLowerCase())) list.push({ name: g.faction, sys: "other", keys: [] });
+  return list;
+}
+function canonicalFaction(name) {
+  if (!name) return "";
+  const f = allFactions().find(f => f.name.toLowerCase() === name.trim().toLowerCase());
+  return f ? f.name : name.trim();
+}
+function detectFaction(text) {
+  if (!text) return "";
+  const norm = s => " " + s.toLowerCase().replace(/[^a-z0-9'äöüé&-]+/g, " ") + " ";
+  const t = norm(text);
+  let best = null, bestLen = 0;
+  for (const f of allFactions()) for (const k of [f.name, ...f.keys]) {
+    const kk = norm(k);
+    if (t.includes(kk) && kk.length > bestLen) { best = f.name; bestLen = kk.length; }
+  }
+  return best || "";
+}
+const sysOf = name => (allFactions().find(f => f.name === name) || { sys: "other" }).sys;
+
+// ---------- Ausgabeformate ----------
+const guideTitle = g => "(" + g.faction + ") " + g.name;
+function toPlain(g) {
+  const out = [guideTitle(g), ""];
+  for (const s of g.sections) { out.push(s.name + ":"); s.steps.forEach((st, i) => out.push((i + 1) + ". " + st)); out.push(""); }
+  if (g.colours?.length) { out.push("Colours:"); for (const c of g.colours) { out.push(c.brand + ":"); c.paints.forEach(p => out.push("- " + p)); } }
+  return out.join("\n").trim() + "\n";
+}
+function toMarkdown(g) {
+  const out = ["# " + g.name, "", "**Fraktion:** " + g.faction, ""];
+  for (const s of g.sections) { out.push("## " + s.name, ""); s.steps.forEach((st, i) => out.push((i + 1) + ". " + st)); out.push(""); }
+  if (g.colours?.length) { out.push("## Colours", ""); for (const c of g.colours) { out.push("**" + c.brand + ":**", ""); c.paints.forEach(p => out.push("- " + p)); out.push(""); } }
+  return out.join("\n").trim() + "\n";
+}
+
+// ---------- GitHub-Speicher ----------
+const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64encode = s => { const bytes = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const token = () => ls.get(LS_TOKEN) || "";
+function headers() { const h = { Accept: "application/vnd.github+json" }; if (token()) h.Authorization = "Bearer " + token(); return h; }
+function dataObj() { return { version: 1, customFactions: S.customFactions, guides: S.guides }; }
+function applyData(d) {
+  S.guides = (d.guides || []).map(g => ({ ...g, sections: g.sections || [], colours: g.colours || [] }));
+  S.customFactions = d.customFactions || [];
+}
+function cache() { ls.set(LS_DATA, JSON.stringify({ sha: S.sha, data: dataObj() })); }
+
+async function fetchRemote() {
+  // 1. GitHub-API (liefert auch die Versionskennung „sha“ zum Speichern)
+  try {
+    const r = await fetch(API + "?ref=" + GH.branch + "&t=" + Date.now(), { headers: headers(), cache: "no-store" });
+    if (r.ok) { const j = await r.json(); return { sha: j.sha, data: JSON.parse(b64decode(j.content)) }; }
+    if (r.status === 401) setStatus("Das gespeicherte GitHub-Token ist ungültig oder abgelaufen. Bitte unter ⚙ neu eintragen.", "err");
+  } catch {}
+  // 2. Rohdatei (falls die API gerade gedrosselt ist)
+  const r2 = await fetch(RAW + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r2.ok) throw new Error("GitHub antwortet nicht (" + r2.status + ")");
+  return { sha: null, data: await r2.json() };
+}
+async function load() {
+  const cached = ls.get(LS_DATA);
+  S.pending = ls.get(LS_PENDING) === "1";
+  if (cached) { try { const c = JSON.parse(cached); S.sha = c.sha; applyData(c.data); S.loaded = true; render(); } catch {} }
+  if (S.pending) { setSync("warn", "Ungespeicherte Änderungen"); return trySyncPending(); }
+  try {
+    const rem = await fetchRemote();
+    S.sha = rem.sha; applyData(rem.data); S.loaded = true; cache();
+    setSync("ok", token() ? "Mit GitHub verbunden" : "Nur lesen");
+  } catch (e) {
+    S.loaded = true;
+    setSync("err", cached ? "Offline – letzte Kopie" : "Offline");
+    if (!cached) { applyData(SNAPSHOT); setStatus("GitHub nicht erreichbar – zeige die eingebaute Kopie. Änderungen werden erst gespeichert, wenn GitHub wieder erreichbar ist.", "err"); }
+  }
+  render();
+}
+
+async function putFile(message) {
+  const body = { message, content: b64encode(JSON.stringify(dataObj(), null, 1) + "\n"), branch: GH.branch };
+  if (S.sha) body.sha = S.sha;
+  const r = await fetch(API, { method: "PUT", headers: { ...headers(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { const t = await r.text(); const err = new Error(t.slice(0, 200)); err.status = r.status; throw err; }
+  const j = await r.json(); S.sha = j.content.sha;
+}
+// Speichert alle Daten. mutate() wendet die Änderung auf den aktuellen Stand an – bei einem Konflikt
+// (auf einem anderen Gerät wurde inzwischen gespeichert) wird neu geladen und die Änderung erneut angewendet.
+async function persist(message, mutate) {
+  mutate(); cache(); render();
+  if (!token()) {
+    S.pending = true; ls.set(LS_PENDING, "1");
+    setSync("warn", "Nur auf diesem Gerät gespeichert");
+    setStatus("Gespeichert – aber nur in diesem Browser. Trag unter ⚙ ein GitHub-Token ein, damit es auch auf deinen anderen Geräten ankommt.", "err");
+    return;
+  }
+  setSync("warn", "Speichere …");
+  try {
+    try { await putFile(message); }
+    catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e;
+      const rem = await fetchRemote(); S.sha = rem.sha; applyData(rem.data); mutate(); await putFile(message);
+    }
+    S.pending = false; ls.del(LS_PENDING); cache(); render();
+    setSync("ok", "Gespeichert auf GitHub");
+  } catch (e) {
+    S.pending = true; ls.set(LS_PENDING, "1"); cache();
+    setSync("err", "Nicht synchronisiert");
+    setStatus(e.status === 401 || e.status === 403 ? "GitHub hat das Speichern abgelehnt – bitte das Token unter ⚙ prüfen (es braucht Schreibrechte für „Contents“ im Repo painting-guides)." : "Speichern auf GitHub fehlgeschlagen (" + (e.status || e.message) + "). Die Änderung ist lokal gesichert und wird beim nächsten Start erneut versucht.", "err");
+  }
+}
+async function trySyncPending() {
+  if (!token()) { setSync("warn", "Nur auf diesem Gerät gespeichert"); render(); return; }
+  try {
+    const rem = await fetchRemote(); S.sha = rem.sha; // lokaler Stand gewinnt, aktuelle Version als Basis
+    await putFile("Painting Guides: lokale Änderungen übernommen");
+    S.pending = false; ls.del(LS_PENDING); cache(); setSync("ok", "Gespeichert auf GitHub");
+  } catch { setSync("err", "Nicht synchronisiert"); }
+  render();
+}
+
+// ---------- Darstellung ----------
+function filtered() {
+  const q = S.q.trim().toLowerCase();
+  return S.guides.filter(g => {
+    if (S.sel === "__fav") { if (!g.favorite) return false; }
+    else if (S.sel !== "__all" && g.faction !== S.sel) return false;
+    if (!q) return true;
+    const hay = (g.name + " " + g.faction + " " + g.sections.map(s => s.name + " " + s.steps.join(" ")).join(" ") + " " + g.colours.map(c => c.paints.join(" ")).join(" ")).toLowerCase();
+    return hay.includes(q);
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+function starBtn(g) { return `<button class="star ${g.favorite ? "on" : ""}" data-fav="${esc(g.id)}" title="${g.favorite ? "Aus Favoriten entfernen" : "Als Favorit markieren"}" aria-label="Favorit">${g.favorite ? "★" : "☆"}</button>`; }
+function renderSidebar() {
+  const counts = {}; for (const g of S.guides) counts[g.faction] = (counts[g.faction] || 0) + 1;
+  let h = `<button class="fac ${S.sel === "__fav" ? "on" : ""}" data-fac="__fav"><span>★ Favoriten</span><span class="n">${S.guides.filter(g => g.favorite).length}</span></button>`;
+  h += `<button class="fac ${S.sel === "__all" ? "on" : ""}" data-fac="__all"><span>Alle Guides</span><span class="n">${S.guides.length}</span></button>`;
+  for (const sys of SYSTEMS) {
+    const facs = Object.keys(counts).filter(f => sysOf(f) === sys.id).sort((a, b) => a.localeCompare(b));
+    if (!facs.length) continue;
+    h += `<div class="sys">${esc(sys.name)}</div>`;
+    for (const f of facs) h += `<button class="fac ${S.sel === f ? "on" : ""}" data-fac="${esc(f)}"><span>${esc(f)}</span><span class="n">${counts[f]}</span></button>`;
+  }
+  $("#facs").innerHTML = h;
+}
+function renderList() {
+  $("#heading").textContent = S.sel === "__all" ? "Alle Guides" : S.sel === "__fav" ? "★ Favoriten" : S.sel;
+  if (!S.loaded) return `<div class="empty">Lade Guides …</div>`;
+  const list = filtered();
+  if (!list.length) return `<div class="empty">${S.sel === "__fav" && !S.q ? "Noch keine Favoriten. Klick bei einem Guide auf den Stern ☆." : S.guides.length ? "Keine Treffer." : "Noch keine Guides."}</div>`;
+  const card = g => {
+    const steps = g.sections.reduce((n, s) => n + s.steps.length, 0);
+    return `<div class="card" data-open="${esc(g.id)}" role="button" tabindex="0">${starBtn(g)}<h3>${esc(g.name)}</h3><div class="meta">${S.sel === "__all" || S.sel === "__fav" ? esc(g.faction) + " · " : ""}${g.sections.length} Abschnitte · ${steps} Schritte</div></div>`;
+  };
+  if (S.sel !== "__all" && S.sel !== "__fav") return `<div class="cards">${list.map(card).join("")}</div>`;
+  const groups = {}; for (const g of list) (groups[g.faction] ||= []).push(g);
+  let h = "";
+  for (const sys of SYSTEMS) for (const f of Object.keys(groups).filter(f => sysOf(f) === sys.id).sort((a, b) => a.localeCompare(b)))
+    h += `<div class="grp">${esc(f)}</div><div class="cards">${groups[f].map(card).join("")}</div>`;
+  return h;
+}
+function renderDetail(g) {
+  $("#heading").textContent = g.faction;
+  const secs = g.sections.map(s => `<div class="sec"><h4>${esc(s.name)}</h4>${s.steps.length ? `<ol>${s.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>` : `<div class="hint">Noch keine Schritte.</div>`}</div>`).join("");
+  const cols = g.colours?.length ? `<div class="sec"><h4>Colours</h4><div class="cols">${g.colours.map(c => `<div><b>${esc(c.brand)}</b><ul>${c.paints.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></div>` : "";
+  return `<div class="detail">
+    <button class="btn ghost sm" data-act="back">← Zurück</button>
+    <h2>${esc(g.name)} ${starBtn(g)}</h2>
+    <span class="badge">${esc(g.faction)}</span>
+    <div class="toolbar">
+      <button class="btn pri" data-act="edit">Bearbeiten</button>
+      <button class="btn" data-act="copyText">Als Text kopieren</button>
+      <button class="btn" data-act="copyMd">Als Markdown kopieren</button>
+      ${isDocId(g.id) ? `<a class="btn" href="${docUrl(g.id)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Altes Google Doc ↗</a>` : ""}
+    </div>
+    ${secs || `<div class="empty">Dieser Guide ist noch leer.</div>`}${cols}
+  </div>`;
+}
+const factionOptions = () => allFactions().map(f => `<option value="${esc(f.name)}"></option>`).join("");
+function renderEditor() {
+  const e = S.editing;
+  const secs = e.sections.map((s, si) => `<div class="sec">
+    <div class="sechead"><input type="text" value="${esc(s.name)}" data-sname="${si}" placeholder="Abschnitt, z. B. Red Parts">
+      <div class="ctl"><button class="btn sm ghost" data-smv="${si}:-1" title="nach oben">↑</button><button class="btn sm ghost" data-smv="${si}:1" title="nach unten">↓</button><button class="btn sm ghost danger" data-sdel="${si}" title="Abschnitt löschen">✕</button></div></div>
+    ${s.steps.map((st, i) => `<div class="row"><span class="num">${i + 1}.</span><textarea rows="1" data-step="${si}:${i}">${esc(st)}</textarea>
+      <div class="ctl"><button class="btn sm ghost" data-mv="${si}:${i}:-1">↑</button><button class="btn sm ghost" data-mv="${si}:${i}:1">↓</button><button class="btn sm ghost danger" data-del="${si}:${i}">✕</button></div></div>`).join("")}
+    <button class="btn sm" data-add="${si}">+ Schritt</button>
+  </div>`).join("");
+  const cols = e.colours.map((c, ci) => `<div class="sec"><div class="sechead"><input type="text" value="${esc(c.brand)}" data-bname="${ci}" placeholder="Marke, z. B. Warhammer Colours"><button class="btn sm ghost danger" data-bdel="${ci}">✕</button></div>
+    <textarea rows="${Math.max(2, c.paints.length)}" data-paints="${ci}" placeholder="Eine Farbe pro Zeile">${esc(c.paints.join("\n"))}</textarea></div>`).join("");
+  return `<div class="detail ed">
+    <h2>${S.isNew ? "Neuer Guide" : "Guide bearbeiten"}</h2>
+    <div class="grid2">
+      <div class="f"><label>Name</label><input type="text" id="edName" value="${esc(e.name)}" placeholder="z. B. Blood Angels - Painting Guide"></div>
+      <div class="f"><label>Fraktion</label><input type="text" id="edFac" list="facList" value="${esc(e.faction)}" placeholder="wird aus dem Namen erkannt"><datalist id="facList">${factionOptions()}</datalist>
+        <div class="hint" id="facHint"></div></div>
+    </div>
+    ${secs}
+    <button class="btn" data-addsec="1">+ Abschnitt</button>
+    <h3 class="grp">Colours</h3>
+    ${cols}
+    <button class="btn" data-addbrand="1">+ Marke</button>
+    <div class="toolbar" style="margin-top:22px">
+      <button class="btn pri" data-act="save" ${S.busy ? "disabled" : ""}>Speichern</button>
+      <button class="btn" data-act="cancel">Abbrechen</button>
+      ${S.isNew ? "" : `<button class="btn ghost danger" data-act="delete" style="margin-left:auto">Guide löschen</button>`}
+    </div>
+  </div>`;
+}
+function render() {
+  if (S.editing && document.getElementById("edName")) pullEditor();
+  renderSidebar();
+  const v = $("#view");
+  const g = S.open && S.guides.find(x => x.id === S.open);
+  if (S.editing) v.innerHTML = renderEditor();
+  else if (g) v.innerHTML = renderDetail(g);
+  else v.innerHTML = renderList();
+  v.querySelectorAll("textarea[data-step]").forEach(autoGrow);
+}
+function autoGrow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+
+// ---------- Editor ----------
+function pullEditor() {
+  const e = S.editing; if (!e) return;
+  const n = $("#edName"); if (n) e.name = n.value;
+  const f = $("#edFac"); if (f) e.faction = f.value;
+  document.querySelectorAll("[data-sname]").forEach(i => e.sections[+i.dataset.sname].name = i.value);
+  document.querySelectorAll("[data-step]").forEach(t => { const [s, i] = t.dataset.step.split(":").map(Number); e.sections[s].steps[i] = t.value; });
+  document.querySelectorAll("[data-bname]").forEach(i => e.colours[+i.dataset.bname].brand = i.value);
+  document.querySelectorAll("[data-paints]").forEach(t => e.colours[+t.dataset.paints].paints = t.value.split("\n"));
+}
+function cleanGuide(g) {
+  g.name = (g.name || "").trim() || "Unbenannter Guide";
+  if (!/painting guide/i.test(g.name)) g.name += " - Painting Guide";
+  g.faction = canonicalFaction(g.faction) || detectFaction(g.name) || "Sonstiges";
+  g.sections = g.sections.map(s => ({ name: (s.name || "").trim() || "Abschnitt", steps: s.steps.map(x => x.trim()).filter(Boolean) }));
+  g.colours = g.colours.map(c => ({ brand: (c.brand || "").trim() || "Sonstige", paints: [...new Set(c.paints.map(x => x.trim()).filter(Boolean))] })).filter(c => c.paints.length);
+  return g;
+}
+async function saveEdit() {
+  pullEditor();
+  const g = cleanGuide(clone(S.editing));
+  const isNew = S.isNew;
+  S.busy = true; S.editing = null; S.isNew = false; S.open = g.id; S.sel = isNew ? g.faction : S.sel;
+  await persist((isNew ? "Neuer Guide: " : "Guide bearbeitet: ") + guideTitle(g), () => {
+    const i = S.guides.findIndex(x => x.id === g.id);
+    if (i >= 0) S.guides[i] = { ...S.guides[i], ...g }; else S.guides.push(g);
+    if (!FACTIONS.some(f => f.name.toLowerCase() === g.faction.toLowerCase()) && !S.customFactions.some(f => f.name.toLowerCase() === g.faction.toLowerCase())) S.customFactions.push({ name: g.faction, sys: "other" });
+  });
+  S.busy = false; render();
+  if (!S.pending) setStatus(isNew ? "Neuer Guide angelegt." : "Gespeichert.", "ok");
+}
+function newGuide() {
+  S.editing = { id: "g" + Date.now().toString(36), name: "", faction: "", favorite: false, sections: [{ name: "The model", steps: ["Prime with black"] }], colours: [{ brand: "Warhammer Colours", paints: [] }, { brand: "Army Painter", paints: [] }] };
+  S.isNew = true; S.open = null; render(); window.scrollTo(0, 0); $("#edName")?.focus();
+}
+async function toggleFav(id) {
+  const g = S.guides.find(x => x.id === id); if (!g) return;
+  const val = !g.favorite;
+  await persist((val ? "Favorit: " : "Kein Favorit mehr: ") + guideTitle(g), () => { const x = S.guides.find(y => y.id === id); if (x) x.favorite = val; });
+  toast(val ? "Zu Favoriten hinzugefügt" : "Aus Favoriten entfernt");
+}
+
+// ---------- Kopieren ----------
+async function copy(text, label) {
+  try { await navigator.clipboard.writeText(text); toast(label + " kopiert"); }
+  catch {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    t.remove();
+    if (ok) toast(label + " kopiert");
+    else openModal(`<h3>Zum Kopieren markieren</h3><textarea style="width:100%;height:320px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px" readonly>${esc(text)}</textarea><div class="toolbar"><button class="btn" data-close>Schließen</button></div>`);
+  }
+}
+
+// ---------- Dialoge ----------
+function openModal(html) { $("#modalRoot").innerHTML = `<div class="modal"><div class="box">${html}</div></div>`; }
+function closeModal() { $("#modalRoot").innerHTML = ""; }
+function openSettings() {
+  openModal(`<h3>GitHub-Verbindung</h3>
+    <p class="hint" style="font-size:14px">Die Guides liegen in <a href="https://github.com/${GH.owner}/${GH.repo}" target="_blank" rel="noopener">${GH.owner}/${GH.repo}</a> in der Datei <code>${GH.path}</code>. Lesen geht ohne Anmeldung. Zum Speichern braucht dieses Gerät einmalig ein GitHub-Token (fein granular, nur für dieses Repo, Berechtigung „Contents: Read and write“).</p>
+    <div class="f"><label>GitHub-Token</label><input type="password" id="tokIn" value="${esc(token())}" placeholder="github_pat_…" autocomplete="off"></div>
+    <div class="status" id="tokStatus"></div>
+    <div class="toolbar"><button class="btn pri" id="tokSave">Speichern & testen</button><button class="btn" id="tokDel">Token entfernen</button><button class="btn" data-close>Schließen</button></div>
+    <p class="hint">Das Token bleibt nur in diesem Browser gespeichert.</p>`);
+  $("#tokSave").onclick = async () => {
+    const v = $("#tokIn").value.trim(); const st = $("#tokStatus");
+    if (!v) { st.textContent = "Bitte ein Token eintragen."; st.className = "status err"; return; }
+    ls.set(LS_TOKEN, v); st.textContent = "Teste …"; st.className = "status";
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: headers() });
+      const j = await r.json();
+      if (!r.ok) throw new Error(r.status === 401 ? "Token ungültig" : "Repo nicht erreichbar (" + r.status + ")");
+      if (!j.permissions?.push) throw new Error("Token hat keine Schreibrechte für dieses Repo");
+      st.textContent = "Verbunden – Speichern funktioniert."; st.className = "status ok";
+      setSync("ok", "Mit GitHub verbunden");
+      if (S.pending) trySyncPending();
+    } catch (e) { st.textContent = e.message; st.className = "status err"; }
+  };
+  $("#tokDel").onclick = () => { ls.del(LS_TOKEN); $("#tokIn").value = ""; setSync("", "Nur lesen"); $("#tokStatus").textContent = "Token entfernt."; };
+}
+
+// ---------- Ereignisse ----------
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("button,[data-close],[data-open]"); if (!t) return;
+  if (t.hasAttribute("data-close")) { closeModal(); return; }
+  const d = t.dataset;
+  if (d.fav) { ev.stopPropagation(); toggleFav(d.fav); return; }
+  if (d.fac) { S.sel = d.fac; S.open = null; S.editing = null; $("#side").classList.remove("open"); render(); window.scrollTo(0, 0); return; }
+  if (d.open) { S.open = d.open; render(); window.scrollTo(0, 0); return; }
+  const g = S.open && S.guides.find(x => x.id === S.open);
+  if (d.act === "back") { S.open = null; render(); return; }
+  if (d.act === "edit" && g) { S.editing = clone(g); S.isNew = false; render(); return; }
+  if (d.act === "copyText" && g) { copy(toPlain(g), "Text"); return; }
+  if (d.act === "copyMd" && g) { copy(toMarkdown(g), "Markdown"); return; }
+  if (S.editing) {
+    const e = S.editing;
+    if (d.act === "cancel") { S.editing = null; S.isNew = false; render(); return; }
+    if (d.act === "save") { saveEdit(); return; }
+    if (d.act === "delete") {
+      openModal(`<h3>Guide löschen?</h3><p>„${esc(e.name)}“ wird aus der App und aus der Datei auf GitHub entfernt. Über den Verlauf auf GitHub lässt er sich wiederherstellen.</p><div class="toolbar"><button class="btn pri" id="doDel">Löschen</button><button class="btn" data-close>Abbrechen</button></div>`);
+      $("#doDel").onclick = async () => { closeModal(); const id = e.id, title = guideTitle(e); S.editing = null; S.open = null; await persist("Guide gelöscht: " + title, () => { S.guides = S.guides.filter(x => x.id !== id); }); render(); };
+      return;
+    }
+    pullEditor();
+    if (d.add) e.sections[+d.add].steps.push("");
+    else if (d.del) { const [s, i] = d.del.split(":").map(Number); e.sections[s].steps.splice(i, 1); }
+    else if (d.mv) { const [s, i, dir] = d.mv.split(":").map(Number); const a = e.sections[s].steps, j = i + dir; if (j >= 0 && j < a.length) [a[i], a[j]] = [a[j], a[i]]; }
+    else if (d.addsec) e.sections.push({ name: "", steps: [""] });
+    else if (d.sdel) e.sections.splice(+d.sdel, 1);
+    else if (d.smv) { const [i, dir] = d.smv.split(":").map(Number); const a = e.sections, j = i + dir; if (j >= 0 && j < a.length) [a[i], a[j]] = [a[j], a[i]]; }
+    else if (d.addbrand) e.colours.push({ brand: "", paints: [] });
+    else if (d.bdel) e.colours.splice(+d.bdel, 1);
+    else return;
+    render();
+    if (d.add) { const ts = document.querySelectorAll(`[data-step^="${d.add}:"]`); ts[ts.length - 1]?.focus(); }
+  }
+});
+document.addEventListener("keydown", ev => { const c = ev.target.closest?.(".card[data-open]"); if (c && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); S.open = c.dataset.open; render(); } });
+document.addEventListener("input", ev => {
+  if (ev.target.matches("textarea[data-step]")) autoGrow(ev.target);
+  if (ev.target.id === "edName" && S.editing && S.isNew) {
+    const det = detectFaction(ev.target.value); const fac = $("#edFac");
+    if (fac && (!fac.value || fac.dataset.auto === "1")) { fac.value = det; fac.dataset.auto = "1"; }
+    const h = $("#facHint"); if (h) h.textContent = det ? "Erkannt: " + det : "";
+  }
+  if (ev.target.id === "edFac") ev.target.dataset.auto = "0";
+});
+$("#q").addEventListener("input", e => { S.q = e.target.value; S.open = null; S.editing = null; render(); });
+$("#newBtn").addEventListener("click", newGuide);
+$("#settingsBtn").addEventListener("click", openSettings);
+$("#menu").addEventListener("click", () => $("#side").classList.toggle("open"));
+window.addEventListener("focus", () => { if (!S.editing && !S.busy && !S.pending && S.loaded) fetchRemote().then(r => { if (r.sha && r.sha !== S.sha) { S.sha = r.sha; applyData(r.data); cache(); render(); } }).catch(() => {}); });
+
+render();
+load();
+</script>
+</body>
+</html>
