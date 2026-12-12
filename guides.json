@@ -243,7 +243,8 @@
      ]
     }
    ],
-   "favorite": true
+   "favorite": true,
+   "link": "https://www.atomicmassgames.com/character/this-is-some-rescue-squad-pack/"
   },
   {
    "id": "12YEtmKx23VmT39WrZjBw0ns0OAGW2QncOneQooYNni8",
@@ -1212,7 +1213,8 @@
      ]
     }
    ],
-   "favorite": true
+   "favorite": true,
+   "link": "https://www.atomicmassgames.com/character/this-is-some-rescue-squad-pack/"
   },
   {
    "id": "1D7xsLveTCEaoRZ4c9DSZQb5hCUToqUmXuDyU8cqMCqg",
@@ -1701,7 +1703,8 @@
      ]
     }
    ],
-   "favorite": true
+   "favorite": true,
+   "link": "https://www.atomicmassgames.com/character/this-is-some-rescue-squad-pack/"
   },
   {
    "id": "1KNRrLMioadD4DDqb3B3SXIPddNoKr3KvqfSMDdy_uy4",
@@ -3654,7 +3657,8 @@
       "Skeleton Bone"
      ]
     }
-   ]
+   ],
+   "link": "https://www.atomicmassgames.com/character/this-is-some-rescue-squad-pack/"
   },
   {
    "id": "1u8QuIwCBkWoBgtSv0fT94m4762V7hO8GWqcH2FSW5UM",
@@ -3834,6 +3838,158 @@
       "Ancient Stone",
       "Leather Brown",
       "Ash Grey"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-apocalypse",
+   "name": "Apocalypse - Painting Guide",
+   "faction": "Marvel Crisis Protocol",
+   "link": "https://www.atomicmassgames.com/character/apocalypse/",
+   "sections": [
+    {
+     "name": "Blue Armour",
+     "steps": [
+      "Two coats of Crystal Blue (Warpaints)",
+      "Wash with Drakenhof Nightshade (Warhammer Colours)",
+      "Layer with Crystal Blue (Warpaints)",
+      "Highlight with Arctic Gem (Warpaints)"
+     ]
+    },
+    {
+     "name": "Grey Bodysuit",
+     "steps": [
+      "Two coats of Uniform Grey (Warpaints)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Layer with Uniform Grey (Warpaints)",
+      "Highlight with Ash Grey (Warpaints)",
+      "Fine highlight with Company Grey (Warpaints)"
+     ]
+    },
+    {
+     "name": "Loincloth",
+     "steps": [
+      "Two coats of Crystal Blue (Warpaints)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Layer with Crystal Blue (Warpaints)",
+      "Highlight with Arctic Gem (Warpaints)"
+     ]
+    },
+    {
+     "name": "Skin (Grey)",
+     "steps": [
+      "Two coats of Uniform Grey (Warpaints)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Layer with Uniform Grey (Warpaints)",
+      "Highlight with Ash Grey (Warpaints)",
+      "Fine highlight with Company Grey (Warpaints)"
+     ]
+    },
+    {
+     "name": "Lips and Face Lines",
+     "steps": [
+      "Thinned Crystal Blue (Warpaints)",
+      "Small highlight on the lower lip with Frost Blue (Warpaints)"
+     ]
+    },
+    {
+     "name": "Eyes (Glowing Red)",
+     "steps": [
+      "Pure Red (Warpaints)",
+      "Small dot of Raging Rose (Warpaints)"
+     ]
+    },
+    {
+     "name": "Arm Coils and Cables",
+     "steps": [
+      "Two coats of Wolf Grey (Warpaints)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Edge highlight with Ash Grey (Warpaints)"
+     ]
+    },
+    {
+     "name": "Metallic Parts",
+     "steps": [
+      "Two coats of Gun Metal (Warpaints)",
+      "Recess shade with Seraphim Sepia Shade (Warhammer Colours)",
+      "Highlight with Shining Silver (Warpaints)"
+     ]
+    },
+    {
+     "name": "Black Details",
+     "steps": [
+      "Two coats of Matt Black (Warpaints)",
+      "Edge highlight with Deep Grey (Warpaints)"
+     ]
+    },
+    {
+     "name": "Base (Sand)",
+     "steps": [
+      "Balor Brown (Warhammer Colours)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Balor Brown (Warhammer Colours)",
+      "Dry brush with Skeleton Bone (Warpaints)"
+     ]
+    },
+    {
+     "name": "Statues (Stone)",
+     "steps": [
+      "Balor Brown (Warhammer Colours)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Balor Brown (Warhammer Colours)",
+      "Dry brush with Skeleton Bone (Warpaints)"
+     ]
+    },
+    {
+     "name": "Statue Bases (Stones)",
+     "steps": [
+      "Two coats of Paratrooper Tan (Warpaints)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Paratrooper Tan (Warpaints)",
+      "Dry brush with Tomb King Tan (Warpaints)",
+      "Dry brush with Skeleton Bone (Warpaints)",
+      "Edge highlight with Pale Sand (Warpaints)"
+     ]
+    },
+    {
+     "name": "Last Steps",
+     "steps": [
+      "Varnish the model with matt varnish",
+      "Black around the base with Matt Black (Warpaints)"
+     ]
+    }
+   ],
+   "colours": [
+    {
+     "brand": "Warhammer Colours",
+     "paints": [
+      "Drakenhof Nightshade",
+      "Nuln Oil",
+      "Seraphim Sepia Shade",
+      "Balor Brown"
+     ]
+    },
+    {
+     "brand": "Army Painter",
+     "paints": [
+      "Crystal Blue",
+      "Arctic Gem",
+      "Uniform Grey",
+      "Ash Grey",
+      "Company Grey",
+      "Frost Blue",
+      "Pure Red",
+      "Raging Rose",
+      "Wolf Grey",
+      "Gun Metal",
+      "Shining Silver",
+      "Matt Black",
+      "Deep Grey",
+      "Skeleton Bone",
+      "Paratrooper Tan",
+      "Tomb King Tan",
+      "Pale Sand"
      ]
     }
    ]
