@@ -3549,7 +3549,7 @@
    "id": "1t3zq0dQ1lQnfr4Wl-iJ-FQI4AmsyKGIL1dMlTe7IDHI",
    "name": "Princess Leia, Charming to the Last - Painting Guide",
    "faction": "Star Wars",
-   "favorite": true,
+   "favorite": false,
    "sections": [
     {
      "name": "White Clothes",
@@ -3986,7 +3986,8 @@
       "Pale Sand"
      ]
     }
-   ]
+   ],
+   "favorite": true
   }
  ]
 }
