@@ -2776,40 +2776,56 @@
     {
      "name": "Ammunition",
      "steps": [
-      "Highlight"
+      "Two coats of Gun Metal (Warpaints)",
+      "Highlight with Shining Silver (Warpaints)",
+      "Wash with Nazdreg Yellow Contrast (Citadel)"
      ]
     },
     {
      "name": "Bone Colour Parts",
      "steps": [
-      "Two"
+      "Two thin coats of Skeleton Bone (Warpaints)",
+      "Wash with Agrax Earthshade (Citadel)",
+      "Highlight with Skeleton Bone (Warpaints)",
+      "Highlight with Ancient Stone (Warpaints)"
      ]
     },
     {
      "name": "Yellow Parts",
      "steps": [
-      "Two"
+      "Two thin coats of Glowing Inferno (Warpaints)",
+      "Wash with Nuln Oil (Citadel) or Agrax Earthshade (Citadel)",
+      "Highlight with Glowing Inferno (Warpaints)",
+      "Highlight with Inner Light (Warpaints)"
      ]
     },
     {
-     "name": "Base and Stones",
+     "name": "Red Parts",
      "steps": [
-      "Earth Texture",
-      "Three coats of Molten Lava (Warpaints)",
-      "Wash with Reikland Fleshshade (Citadel)",
-      "Dry brush with Burning Ore (Warpaints)",
-      "Dry brush with Ryza Rust Dry (Citadel)",
-      "Dry brush with Jokaero Orange (Citadel)",
-      "Light dry brush with Skeleton Bone (Warpaints)"
+      "Two thin coats of Dragon Red (Warpaints)",
+      "Wash with Nuln Oil (Citadel)",
+      "Highlight with Dragon Red (Warpaints)",
+      "Highlight with Pure Red (Warpaints)"
+     ]
+    },
+    {
+     "name": "Base",
+     "steps": [
+      "Balor Brown (Citadel)",
+      "Wash with Seraphim Sepia Shade (Citadel)",
+      "Dry brush with Balor Brown (Citadel)",
+      "Dry brush with Skeleton Bone (Warpaints)"
      ]
     },
     {
      "name": "Stones",
      "steps": [
-      "Two coats of Skeleton Bone (Warpaints)",
+      "Two coats of Paratrooper Tan (Warpaints)",
       "Wash with Seraphim Sepia Shade (Citadel)",
+      "Dry brush with Paratrooper Tan (Warpaints)",
+      "Dry brush with Tomb King Tan (Warpaints)",
       "Dry brush with Skeleton Bone (Warpaints)",
-      "Dry brush with Ancient Stone (Warpaints)"
+      "Edge highlight with Pale Sand (Warpaints)"
      ]
     },
     {
@@ -2829,8 +2845,8 @@
       "Nuln Oil",
       "Seraphim Sepia Shade",
       "Stegadon Scale Green",
-      "Jokaero Orange",
-      "Ryza Rust Dry"
+      "Nazdreg Yellow Contrast",
+      "Balor Brown"
      ]
     },
     {
@@ -2840,20 +2856,23 @@
       "Wild Green",
       "Leafy Green",
       "Skeleton Bone",
-      "Pure Red",
       "Ancient Stone",
       "Barbarian Flesh",
-      "Weapon Bronze",
-      "Ancient Stone",
       "Crystal Blue",
       "Arctic Gem",
       "Matt Black",
+      "Brigade Grey",
       "Shining Silver",
+      "Gun Metal",
+      "Weapon Bronze",
       "Leather Brown",
       "Paratrooper Tan",
-      "Gun Metal",
-      "Molten Lava",
-      "Burning Ore"
+      "Tomb King Tan",
+      "Pale Sand",
+      "Glowing Inferno",
+      "Inner Light",
+      "Dragon Red",
+      "Pure Red"
      ]
     }
    ],
