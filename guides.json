@@ -2687,7 +2687,7 @@
      "name": "Skin",
      "steps": [
       "Two coats with Greenskin (Warpaints)",
-      "Wash with Agrax Earthshade (Citadel)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
       "Layer with Greenskin (Warpaints)",
       "Layer with 50:50 Mix Greenskin (Warpaints) and Wild Green (Warpaints)",
       "Highlight with Wild Green (Warpaints)",
@@ -2698,7 +2698,7 @@
      "name": "Teeth",
      "steps": [
       "Three coats with Skeleton Bone (Warpaints)",
-      "Wash with Nuln Oil (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours)",
       "Layer with Skeleton Bone (Warpaints)",
       "Highlight with Ancient Stone (Warpaints)"
      ]
@@ -2707,14 +2707,14 @@
      "name": "Lips Innerspace",
      "steps": [
       "Two coats with Barbarian Flesh (Warpaints)",
-      "Wash with Druchii Violet Shade (Citadel)"
+      "Wash with Druchii Violet Shade (Warhammer Colours)"
      ]
     },
     {
      "name": "Blue clothe",
      "steps": [
       "Two coats with Crystal Blue (Warpaints)",
-      "Wash with Nuln Oil (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours)",
       "Layer with Crystal Blue (Warpaints)",
       "Highlight with Ancient Stone (Warpaints)",
       "Highlight with Arctic Gem (Warpaints)"
@@ -2724,27 +2724,35 @@
      "name": "Blue metal",
      "steps": [
       "Two coats with Crystal Blue (Warpaints)",
-      "Wash with Nuln Oil (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours)",
       "Layer with Crystal Blue (Warpaints)",
       "Stippel with Matt Black (Warpaints)",
       "Battle Damage with Shining Silver (Warpaints)"
      ]
     },
     {
-     "name": "Leather Parts",
+     "name": "Leather Clothes",
      "steps": [
       "Two coats of Leather Brown (Warpaints)",
-      "Wash with Agrax Earthshade (Citadel)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
       "Highlight with Leather Brown (Warpaints)",
       "Highlight with Paratrooper Tan (Warpaints)",
       "Dot highlight with Skeleton Bone (Warpaints)"
      ]
     },
     {
+     "name": "Leather Straps",
+     "steps": [
+      "Two thin coats of Dryad Brown (Warpaints)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
+      "Highlight with Fur Brown (Warpaints)"
+     ]
+    },
+    {
      "name": "Silver Parts",
      "steps": [
       "Two coats of Gun Metal (Warpaints)",
-      "Wash two coats of Nuln Oil (Citadel)",
+      "Wash two coats of Nuln Oil (Warhammer Colours)",
       "Highlight with Shining Silver (Warpaints)"
      ]
     },
@@ -2752,7 +2760,7 @@
      "name": "Copper Parts",
      "steps": [
       "Two coats of Weapon Bronze (Warpaints)",
-      "Wash with Nuln Oil (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours)",
       "Highlight with Shining Silver (Warpaints)"
      ]
     },
@@ -2761,16 +2769,16 @@
      "steps": [
       "Two coats of Brigade Grey (Warpaints)",
       "Light stippling with Matt Black (Warpaints)",
-      "Light Wash with Seraphim Sepia Shade (Citadel)",
+      "Light Wash with Seraphim Sepia Shade (Warhammer Colours)",
       "Battle Damage with Crystal Blue (Warpaints)"
      ]
     },
     {
      "name": "Black Parts",
      "steps": [
-      "Two Two coats of Stegadon Scale Green (Citadel)",
-      "Two washes of Nuln Oil (Citadel)",
-      "Highlight with Stegadon Scale Green (Citadel)"
+      "Two Two coats of Stegadon Scale Green (Warhammer Colours)",
+      "Two washes of Nuln Oil (Warhammer Colours)",
+      "Highlight with Stegadon Scale Green (Warhammer Colours)"
      ]
     },
     {
@@ -2778,14 +2786,14 @@
      "steps": [
       "Two coats of Gun Metal (Warpaints)",
       "Highlight with Shining Silver (Warpaints)",
-      "Wash with Nazdreg Yellow Contrast (Citadel)"
+      "Wash with Nazdreg Yellow Contrast (Warhammer Colours)"
      ]
     },
     {
      "name": "Bone Colour Parts",
      "steps": [
       "Two thin coats of Skeleton Bone (Warpaints)",
-      "Wash with Agrax Earthshade (Citadel)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
       "Highlight with Skeleton Bone (Warpaints)",
       "Highlight with Ancient Stone (Warpaints)"
      ]
@@ -2794,7 +2802,7 @@
      "name": "Yellow Parts",
      "steps": [
       "Two thin coats of Glowing Inferno (Warpaints)",
-      "Wash with Nuln Oil (Citadel) or Agrax Earthshade (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours) or Agrax Earthshade (Warhammer Colours)",
       "Highlight with Glowing Inferno (Warpaints)",
       "Highlight with Inner Light (Warpaints)"
      ]
@@ -2803,7 +2811,7 @@
      "name": "Red Parts",
      "steps": [
       "Two thin coats of Dragon Red (Warpaints)",
-      "Wash with Nuln Oil (Citadel)",
+      "Wash with Nuln Oil (Warhammer Colours)",
       "Highlight with Dragon Red (Warpaints)",
       "Highlight with Pure Red (Warpaints)"
      ]
@@ -2811,9 +2819,9 @@
     {
      "name": "Base",
      "steps": [
-      "Balor Brown (Citadel)",
-      "Wash with Seraphim Sepia Shade (Citadel)",
-      "Dry brush with Balor Brown (Citadel)",
+      "Balor Brown (Warhammer Colours)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Balor Brown (Warhammer Colours)",
       "Dry brush with Skeleton Bone (Warpaints)"
      ]
     },
@@ -2821,7 +2829,7 @@
      "name": "Stones",
      "steps": [
       "Two coats of Paratrooper Tan (Warpaints)",
-      "Wash with Seraphim Sepia Shade (Citadel)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
       "Dry brush with Paratrooper Tan (Warpaints)",
       "Dry brush with Tomb King Tan (Warpaints)",
       "Dry brush with Skeleton Bone (Warpaints)",
@@ -2838,7 +2846,7 @@
    ],
    "colours": [
     {
-     "brand": "Citadel",
+     "brand": "Warhammer Colours",
      "paints": [
       "Druchii Violet Shade",
       "Agrax Earthshade",
@@ -2872,7 +2880,9 @@
       "Glowing Inferno",
       "Inner Light",
       "Dragon Red",
-      "Pure Red"
+      "Pure Red",
+      "Dryad Brown",
+      "Fur Brown"
      ]
     }
    ],
