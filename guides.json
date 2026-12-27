@@ -4041,6 +4041,13 @@
       "Two thin coats of Carnelian Skin (Warpaints)",
       "Wash with Agrax Earthshade (Warhammer Colours)"
      ]
+    },
+    {
+     "name": "Chest Plates",
+     "steps": [
+      "Two thin coats of Tomb King Tan (Warpaints)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)"
+     ]
     }
    ],
    "colours": [
@@ -4048,7 +4055,8 @@
      "brand": "Warhammer Colours",
      "paints": [
       "Athonian Camoshade",
-      "Agrax Earthshade"
+      "Agrax Earthshade",
+      "Seraphim Sepia Shade"
      ]
     },
     {
@@ -4057,7 +4065,8 @@
       "Temple Gate Teal",
       "Talisman Teal",
       "Amulet Aqua",
-      "Carnelian Skin"
+      "Carnelian Skin",
+      "Tomb King Tan"
      ]
     }
    ],
