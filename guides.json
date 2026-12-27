@@ -4039,14 +4039,18 @@
      "name": "Quills",
      "steps": [
       "Two thin coats of Carnelian Skin (Warpaints)",
-      "Wash with Agrax Earthshade (Warhammer Colours)"
+      "Wash with Agrax Earthshade (Warhammer Colours)",
+      "Highlight with Carnelian Skin (Warpaints)",
+      "Highlight with 50:50 mix of Carnelian Skin (Warpaints) and Tiger's Eye Skin (Warpaints)",
+      "Highlight with Tiger's Eye Skin (Warpaints)"
      ]
     },
     {
      "name": "Chest Plates",
      "steps": [
       "Two thin coats of Tomb King Tan (Warpaints)",
-      "Wash with Seraphim Sepia Shade (Warhammer Colours)"
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Layer with Skeleton Bone (Warpaints)"
      ]
     }
    ],
@@ -4066,7 +4070,9 @@
       "Talisman Teal",
       "Amulet Aqua",
       "Carnelian Skin",
-      "Tomb King Tan"
+      "Tomb King Tan",
+      "Tiger's Eye Skin",
+      "Skeleton Bone"
      ]
     }
    ],
