@@ -4018,6 +4018,40 @@
     }
    ],
    "favorite": true
+  },
+  {
+   "id": "g-kroot-farstalker",
+   "name": "Kroot Farstalker - Painting Guide",
+   "faction": "T'au Empire",
+   "link": "https://warhammer40000.com/games/faction/kroot-farstalker-kinband",
+   "sections": [
+    {
+     "name": "Skin",
+     "steps": [
+      "Two coats of Temple Gate Teal (Warpaints)",
+      "Wash with Athonian Camoshade (Warhammer Colours)",
+      "Dry brush with Temple Gate Teal (Warpaints), using a round dry brush",
+      "Dry brush with Talisman Teal (Warpaints)",
+      "Dry brush with Amulet Aqua (Warpaints)"
+     ]
+    }
+   ],
+   "colours": [
+    {
+     "brand": "Warhammer Colours",
+     "paints": [
+      "Athonian Camoshade"
+     ]
+    },
+    {
+     "brand": "Army Painter",
+     "paints": [
+      "Temple Gate Teal",
+      "Talisman Teal",
+      "Amulet Aqua"
+     ]
+    }
+   ]
   }
  ]
 }
