@@ -4034,13 +4034,21 @@
       "Dry brush with Talisman Teal (Warpaints)",
       "Dry brush with Amulet Aqua (Warpaints)"
      ]
+    },
+    {
+     "name": "Quills",
+     "steps": [
+      "Two thin coats of Carnelian Skin (Warpaints)",
+      "Wash with Agrax Earthshade (Warhammer Colours)"
+     ]
     }
    ],
    "colours": [
     {
      "brand": "Warhammer Colours",
      "paints": [
-      "Athonian Camoshade"
+      "Athonian Camoshade",
+      "Agrax Earthshade"
      ]
     },
     {
@@ -4048,7 +4056,8 @@
      "paints": [
       "Temple Gate Teal",
       "Talisman Teal",
-      "Amulet Aqua"
+      "Amulet Aqua",
+      "Carnelian Skin"
      ]
     }
    ],
