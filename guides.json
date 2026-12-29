@@ -4052,6 +4052,53 @@
       "Wash with Seraphim Sepia Shade (Warhammer Colours)",
       "Layer with Skeleton Bone (Warpaints)"
      ]
+    },
+    {
+     "name": "Cloak",
+     "steps": [
+      "Two thin coats of Khorne Red (Warhammer Colours)",
+      "Wash with Agrax Earthshade (Warhammer Colours)"
+     ]
+    },
+    {
+     "name": "Beak",
+     "steps": [
+      "Two thin coats of Oak Brown (Warpaints)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Highlight with Oak Brown (Warpaints)"
+     ]
+    },
+    {
+     "name": "Bright Leather",
+     "steps": [
+      "Two thin coats of Leather Brown (Warpaints)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
+      "Highlight with Paratrooper Tan (Warpaints)"
+     ]
+    },
+    {
+     "name": "Dark Leather",
+     "steps": [
+      "Two thin coats of Tree Ancient (Warpaints)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
+      "Highlight with Dryad Brown (Warpaints)"
+     ]
+    },
+    {
+     "name": "Reddish Brown",
+     "steps": [
+      "Two thin coats of Fur Brown (Warpaints)",
+      "Wash with Agrax Earthshade (Warhammer Colours)",
+      "Highlight with Fur Brown (Warpaints)"
+     ]
+    },
+    {
+     "name": "Claws",
+     "steps": [
+      "Two thin coats of Stegadon Scale Green (Warhammer Colours)",
+      "Wash with Nuln Oil (Warhammer Colours)",
+      "Highlight with Stegadon Scale Green (Warhammer Colours)"
+     ]
     }
    ],
    "colours": [
@@ -4060,7 +4107,10 @@
      "paints": [
       "Athonian Camoshade",
       "Agrax Earthshade",
-      "Seraphim Sepia Shade"
+      "Seraphim Sepia Shade",
+      "Nuln Oil",
+      "Khorne Red",
+      "Stegadon Scale Green"
      ]
     },
     {
@@ -4072,7 +4122,13 @@
       "Carnelian Skin",
       "Tomb King Tan",
       "Tiger's Eye Skin",
-      "Skeleton Bone"
+      "Skeleton Bone",
+      "Oak Brown",
+      "Leather Brown",
+      "Paratrooper Tan",
+      "Tree Ancient",
+      "Dryad Brown",
+      "Fur Brown"
      ]
     }
    ],
