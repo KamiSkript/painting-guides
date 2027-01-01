@@ -4099,6 +4099,26 @@
       "Wash with Nuln Oil (Warhammer Colours)",
       "Highlight with Stegadon Scale Green (Warhammer Colours)"
      ]
+    },
+    {
+     "name": "Base",
+     "steps": [
+      "Balor Brown (Warhammer Colours)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Balor Brown (Warhammer Colours)",
+      "Dry brush with Skeleton Bone (Warpaints)"
+     ]
+    },
+    {
+     "name": "Stones",
+     "steps": [
+      "Two coats of Paratrooper Tan (Warpaints)",
+      "Wash with Seraphim Sepia Shade (Warhammer Colours)",
+      "Dry brush with Paratrooper Tan (Warpaints)",
+      "Dry brush with Tomb King Tan (Warpaints)",
+      "Dry brush with Skeleton Bone (Warpaints)",
+      "Edge highlight with Pale Sand (Warpaints)"
+     ]
     }
    ],
    "colours": [
@@ -4110,7 +4130,10 @@
       "Seraphim Sepia Shade",
       "Nuln Oil",
       "Khorne Red",
-      "Stegadon Scale Green"
+      "Stegadon Scale Green",
+      "Balor Brown",
+      "Wash with Seraphim Sepia Shade",
+      "Dry brush with Balor Brown"
      ]
     },
     {
@@ -4128,7 +4151,12 @@
       "Paratrooper Tan",
       "Tree Ancient",
       "Dryad Brown",
-      "Fur Brown"
+      "Fur Brown",
+      "Dry brush with Skeleton Bone",
+      "Two coats of Paratrooper Tan",
+      "Dry brush with Paratrooper Tan",
+      "Dry brush with Tomb King Tan",
+      "Edge highlight with Pale Sand"
      ]
     }
    ],
